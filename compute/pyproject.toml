@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lex-compute"
+version = "0.1.0"
+description = "Selective reproducible numerical solvers, dynamical simulations, and reference algorithms for Lex-Naturalis."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+]
+
+[tool.setuptools.packages.find]
+include = ["lex_compute*"]

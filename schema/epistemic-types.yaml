@@ -1,0 +1,138 @@
+version: "1.0.0"
+description: >
+  Registry of Epistemic Types for Lex-Naturalis. Every module and major claim
+  declares its epistemic judgment family so deductive theorems, falsifiable
+  natural laws, algorithmic guarantees, engineering designs, and strategic
+  agent models are never conflated.
+
+types:
+  Formal::Axiom:
+    family: Formal
+    summary: "Primitive postulate or inference rule assumed within an explicit foundational system."
+    truth_criterion: "Non-contradiction / relative consistency and expressive adequacy within a named formal system."
+    mandatory_disclosures:
+      - "Ambient formal foundation (e.g., ZFC, MLTT, Peano, Kolmogorov)"
+      - "Independence or consistency status relative to weaker subsystems where known"
+    companion_policy: "lean_recommended"
+
+  Formal::Definition:
+    family: Formal
+    summary: "Well-formed syntactic, algebraic, topological, or category-theoretic construction."
+    truth_criterion: "Well-definedness (independence of representative, termination of recursion, uniqueness up to canonical isomorphism)."
+    mandatory_disclosures:
+      - "Ambient signature and domain types"
+      - "Well-definedness proof when defined via quotients, choices, or recursion"
+    companion_policy: "lean_optional"
+
+  Formal::Theorem:
+    family: Formal
+    summary: "Deductively proven consequence of explicit axioms and definitions."
+    truth_criterion: "Valid formal or rigorous deductive proof from stated hypotheses."
+    mandatory_disclosures:
+      - "Complete hypothesis list"
+      - "Self-contained proof"
+      - "Sharpness counterexamples showing why non-trivial hypotheses cannot be dropped"
+    companion_policy: "lean_selective"
+
+  Empirical::Law:
+    family: Empirical
+    summary: "Universal conservation principle, symmetry constraint, or phenomenological law over natural observables."
+    truth_criterion: "Empirical non-falsification, invariance under symmetry group, and quantitative predictive accuracy within declared scale bounds."
+    mandatory_disclosures:
+      - "Measurable observables and operational units"
+      - "Governing symmetry / invariance group"
+      - "Regime of validity (length, time, energy, or thermodynamic limit)"
+      - "Breakdown boundary and superseding deeper theory"
+    companion_policy: "compute_optional"
+
+  Empirical::Model:
+    family: Empirical
+    summary: "Idealized mathematical or stochastic dynamical representation of a physical, chemical, biological, or geophysical system."
+    truth_criterion: "Asymptotic approximation fidelity and out-of-sample empirical calibration within its simplifying regime."
+    mandatory_disclosures:
+      - "State variables, parameters, and neglected degrees of freedom"
+      - "Regime of validity and breakdown boundary"
+    companion_policy: "compute_selective"
+
+  Computational::Algorithm:
+    family: Computational
+    summary: "Constructive, terminating or convergent effective procedure transforming typed inputs to outputs."
+    truth_criterion: "Loop/recursion invariant correctness, termination or convergence rate, and numerical stability."
+    mandatory_disclosures:
+      - "Exact input/output specification"
+      - "Correctness or approximation guarantee"
+      - "Asymptotic time, space, or query/communication complexity"
+    companion_policy: "compute_or_lean_selective"
+
+  Computational::Complexity:
+    family: Computational
+    summary: "Upper or lower bound on computational, query, sample, or information resources required to solve a problem class."
+    truth_criterion: "Deductive reduction, information-theoretic lower bound, or circuit/diagonalization proof under explicit model of computation."
+    mandatory_disclosures:
+      - "Model of computation and cost metric"
+      - "Unconditional status vs. conditional hardness assumption (e.g., P != NP, ETH, LWE)"
+    companion_policy: "lean_optional"
+
+  Engineering::SystemSpec:
+    family: Engineering
+    summary: "Feedback, estimation, structural, communication, or robotic system architecture synthesized to satisfy performance specs."
+    truth_criterion: "Closed-loop stability, disturbance rejection, safety invariance, and realizability under physical constraints."
+    mandatory_disclosures:
+      - "Plant/environment uncertainty class"
+      - "Stability and robustness margins"
+      - "Physical, actuation, or bandwidth constraints"
+    companion_policy: "compute_selective"
+
+  Engineering::Tradeoff:
+    family: Engineering
+    summary: "Fundamental impossibility or conservation bound governing engineered systems (e.g., Bode integral, Carnot, Cramér-Rao, CAP)."
+    truth_criterion: "Mathematical derivation from physical/informational axioms characterizing the Pareto frontier of achievable designs."
+    mandatory_disclosures:
+      - "Competing performance metrics"
+      - "Exact structural assumptions under which the bound is tight"
+    companion_policy: "prose_and_compute_optional"
+
+  Normative::Decision:
+    family: Normative
+    summary: "Axiomatic theory of individual preference, belief updating, or rational choice under uncertainty."
+    truth_criterion: "Representation theorem linking behavioral axioms to utility/probability functionals, paired with descriptive limits."
+    mandatory_disclosures:
+      - "Choice domain and behavioral axioms"
+      - "Known empirical anomalies or bounded-rationality departures"
+    companion_policy: "lean_optional"
+
+  Normative::Equilibrium:
+    family: Normative
+    summary: "Fixed-point consistency solution concept for interacting strategic agents or market clearing."
+    truth_criterion: "Existence, uniqueness/multiplicity, stability under learning dynamics, and sensitivity to epistemic assumptions."
+    mandatory_disclosures:
+      - "Agent signature (preferences, action spaces, information partitions, rationality/compute bounds)"
+      - "Equilibrium refinement and epistemic requirements"
+    companion_policy: "compute_or_lean_selective"
+
+  Normative::Mechanism:
+    family: Normative
+    summary: "Institutional rule, auction, contract, or social choice mapping designed to align private incentives with systemic goals."
+    truth_criterion: "Incentive compatibility, individual rationality, budget/efficiency properties, or impossibility characterization."
+    mandatory_disclosures:
+      - "Private type space and commitment/enforcement assumptions"
+      - "Vulnerability to collusion, renegotiation, or misspecified beliefs"
+    companion_policy: "lean_or_compute_selective"
+
+  Frontier::Conjecture:
+    family: Frontier
+    summary: "Precisely formulated unresolved mathematical, computational, or theoretical statement with supporting evidence."
+    truth_criterion: "Well-posedness, consistency with known special cases, and structural consequences if true or false."
+    mandatory_disclosures:
+      - "Exact formal statement"
+      - "Best proven partial results and known proof obstructions"
+    companion_policy: "prose_only"
+
+  Frontier::OpenProblem:
+    family: Frontier
+    summary: "Active PhD/research boundary spanning open mathematical, empirical, algorithmic, or engineering challenges."
+    truth_criterion: "Clear scoping of what remains unknown, competing research programs, and decisive benchmarks or experiments."
+    mandatory_disclosures:
+      - "Precise barrier separating current theorems/models from the frontier"
+      - "Primary research literature pointers"
+    companion_policy: "prose_only"

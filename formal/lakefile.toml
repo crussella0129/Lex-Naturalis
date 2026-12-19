@@ -1,0 +1,6 @@
+name = "lex-naturalis"
+version = "0.1.0"
+defaultTargets = ["LexNaturalis"]
+
+[[lean_lib]]
+name = "LexNaturalis"

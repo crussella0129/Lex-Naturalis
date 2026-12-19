@@ -1,0 +1,25 @@
+# Stratum VII: Artificial Intelligence & Cognitive Systems
+
+Unifies statistical generalization, high-dimensional optimization, probabilistic and generative dynamics, geometric representations, sequential agency, automated deductive reasoning, and multi-agent alignment.
+
+## Parts & Canonical Modules
+
+### Part 01 — Statistical Learning, Deep Optimization & Generative Inference (`01-learning-theory-and-probabilistic-inference`)
+
+- **Statistical Learning Theory: Empirical Processes, PAC-Bayes, Kernels, and Scaling Regimes** (`ai.statistical-learning-and-generalization-theory`, `D11`, status: `planned`, `prose`) — PAC learning, VC dimension, Rademacher complexity, uniform convergence, RKHS kernel theory, PAC-Bayes & information-theoretic generalization bounds, benign overfitting, double descent, and neural scaling law theory.
+- **Optimization Landscapes, Implicit Regularization, and Infinite-Width Feature Learning** (`ai.deep-learning-optimization-and-feature-dynamics`, `D12`, status: `planned`, `prose + compute`) — Reverse-mode autodiff, SGD noise SDEs, adaptive/natural-gradient preconditioning, implicit bias (max-margin/rank), Neural Tangent Kernel vs. muP mean-field feature-learning limits, and loss-landscape geometry.
+- **Graphical Models, Variational Free Energy (ELBO), and Geometric MCMC** (`ai.probabilistic-graphical-models-and-variational-inference`, `D13`, status: `planned`, `prose + compute`) — Directed/undirected factorizations, belief propagation & Bethe/Kikuchi free energy, exponential-family conjugate duality, amortized variational inference (VAE/ELBO), Langevin and symplectic Hamiltonian Monte Carlo.
+- **Score-Based Diffusion SDEs, Optimal Transport, and Continuous Flow Matching** (`ai.diffusion-flow-matching-and-generative-dynamics`, `D14`, status: `planned`, `prose + compute`) — Anderson time-reversal of SDEs, score matching, probability-flow ODEs, Wasserstein Optimal Transport (Monge-Kantorovich duality & Benamou-Brenier), Schrödinger bridges, and flow matching.
+
+### Part 02 — Architectures, Sequential Decision Making & Automated Reasoning (`02-architectures-reasoning-and-agency`)
+
+- **Geometric Deep Learning, Attention Transformers, and State-Space Sequence Models** (`ai.geometric-equivariant-and-sequence-architectures`, `D13`, status: `planned`, `prose + compute`) — Group/gauge equivariant convolutions, message-passing & Weisfeiler-Leman graph expressivity, attention mechanisms as interacting-particle systems, circuit-complexity expressivity of Transformers, structured State-Space Models, and in-context meta-learning.
+- **Reinforcement Learning: MDPs, POMDPs, Exploration Regret, and Policy Optimization** (`ai.reinforcement-learning-and-sequential-control`, `D15`, status: `planned`, `prose + compute`) — Bellman contraction operators, TD/Q-learning stochastic approximation, natural policy gradient/mirror descent, optimism/Thompson regret bounds, offline RL pessimism, POMDP belief states, and learned world-model planning.
+- **Multi-Agent Learning, Regret Minimization, Correlated Equilibria, and Strategic Search** (`ai.multi-agent-learning-and-strategic-ai`, `D17`, status: `planned`, `prose + compute`) — External/swap no-regret learning (Hannan/Blackwell) converging to coarse/correlated equilibria, counterfactual regret minimization (CFR), Markov games, non-stationarity pathologies, and cooperative/competitive multi-agent architectures.
+- **Automated Reasoning: CDCL SAT, SMT Theories, and Neuro-Symbolic Theorem Proving** (`ai.automated-reasoning-sat-smt-and-neural-proving`, `D16`, status: `planned`, `prose + lean4 + compute`) — DPLL/CDCL clause learning, Nelson-Oppen SMT combination, superposition/saturation first-order provers, dependent-type kernel verification (Lean 4), autoformalization, and neural tree-search proof synthesis.
+
+### Part 03 — Active Inference, Mechanistic Interpretability & Alignment (`03-cognition-interpretability-and-alignment`)
+
+- **Bayesian Brain, Predictive Coding, Bounded Rationality, and Free-Energy Agency** (`ai.information-theoretic-cognition-and-active-inference`, `D16`, status: `planned`, `prose`) — Information bottleneck, predictive coding dynamics, thermodynamic/informational bounded rationality, variational free-energy & active inference formulations, and critiques/falsifiability limits.
+- **Mechanistic Interpretability, Superposition, Causal Scrubbing, and Singular Learning** (`ai.mechanistic-interpretability-and-representation-geometry`, `D14`, status: `planned`, `prose + compute`) — Compressed-sensing superposition geometry, sparse dictionary/SAE decompositions, causal abstraction & activation patching, algorithmic circuit reverse-engineering, and Watanabe Singular Learning Theory (RLCT phase transitions).
+- **AI Alignment, Specification Gaming, Formal Verification, and Multi-Agent Governance** (`ai.formal-safety-alignment-and-ai-governance`, `D18`, status: `planned`, `prose`) — Goodhart's law & reward tampering, inverse RL unidentifiability, causal incentives, scalable oversight/debate games, proof-carrying safety shields, and mechanism design for multi-agent AI governance.

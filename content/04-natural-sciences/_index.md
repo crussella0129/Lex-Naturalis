@@ -1,0 +1,32 @@
+# Stratum IV: Physical & Natural Sciences
+
+Models the empirical universe—from classical action principles, continuum fields, relativity, quantum theory, and statistical mechanics to chemistry, evolutionary biology, neuroscience, and planetary dynamics—with explicit symmetries and breakdown regimes.
+
+## Parts & Canonical Modules
+
+### Part 01 — Classical, Continuum & Electrodynamic Physics (`01-classical-continuum-and-electrodynamics`)
+
+- **Analytical Mechanics: Action Principles, Noether Symmetries, and Hamiltonian Flows** (`sci.analytical-mechanics-lagrangian-hamiltonian`, `D10`, status: `planned`, `prose + compute`) — Galilean invariance, d'Alembert and Hamilton stationary action, Euler-Lagrange equations, Noether's theorem, Legendre transform to phase space, Hamilton-Jacobi equation, canonical transformations, and KAM integrability breakdown.
+- **Continuum Mechanics, Tensor Elasticity, and Material Constitutive Laws** (`sci.continuum-mechanics-and-elasticity`, `D11`, status: `planned`, `prose + compute`) — Lagrangian vs. Eulerian kinematics, deformation gradient, Cauchy/Piola-Kirchhoff stress tensors, frame indifference, hyperelastic stored-energy functionals, plasticity, fracture, and breakdown at atomic lattice scales.
+- **Fluid Dynamics: Euler, Navier-Stokes, Compressible Flows, and Turbulence** (`sci.fluid-dynamics-and-turbulence`, `D12`, status: `planned`, `prose + compute`) — Conservation of mass/momentum/energy, Euler & Navier-Stokes equations, vorticity/Kelvin circulation, boundary layers, shock waves, magnetohydrodynamics, Kolmogorov K41 cascade, and Navier-Stokes regularity open problem.
+- **Classical Electrodynamics, Differential Forms, Radiation, and Gauge Structure** (`sci.classical-electrodynamics-and-gauge`, `D11`, status: `planned`, `prose`) — Maxwell equations in vector and exterior-form U(1) bundle formulation, Green's functions, multipole radiation, waveguides, covariant electromagnetic field tensor, radiation reaction, and classical self-energy breakdown.
+
+### Part 02 — Relativity, Gravitation & Cosmology (`02-relativity-gravitation-and-cosmology`)
+
+- **Special Relativity, Minkowski Geometry, and Poincaré Invariance** (`sci.special-relativity-and-minkowski-spacetime`, `D12`, status: `planned`, `prose`) — Einstein postulates, Minkowski metric, causal cones, Lorentz and Poincaré groups, spinor representations, relativistic kinematics, and stress-energy conservation.
+- **General Relativity: Einstein Field Equations, Black Holes, and Gravitational Waves** (`sci.general-relativity-and-gravitation`, `D13`, status: `planned`, `prose`) — Equivalence principle, Einstein-Hilbert action, ADM 3+1 Hamiltonian formulation, Schwarzschild/Kerr solutions, Penrose-Hawking singularity theorems, gravitational waves, cosmic censorship, and Planck-scale breakdown.
+- **Relativistic Cosmology, Early-Universe Physics, and Structure Formation** (`sci.cosmology-and-astrophysical-dynamics`, `D14`, status: `planned`, `prose + compute`) — FLRW metrics, Friedmann dynamics, thermal history, nucleosynthesis, CMB perturbations, inflation, Lambda-CDM parameters, dark matter/energy phenomenology, and Hubble tension.
+
+### Part 03 — Quantum Mechanics, Statistical Physics & Quantum Fields (`03-quantum-and-statistical-physics`)
+
+- **Quantum Mechanics: Hilbert-Space Operators, Path Integrals, and Entanglement** (`sci.quantum-mechanics-hilbert-and-path-integrals`, `D11`, status: `planned`, `prose`) — Dirac-von Neumann axioms, self-adjoint observables, Stone's theorem, canonical commutation, WKB/semiclassical limit, Feynman path integral, angular momentum/spin, Bell inequalities, Lindblad open dynamics, and measurement problem.
+- **Thermodynamics, Legendre Potentials, and Equilibrium Statistical Mechanics** (`sci.thermodynamics-and-equilibrium-stat-mech`, `D12`, status: `planned`, `prose + compute`) — Carathéodory axiomatic thermodynamics, Legendre transformations (U, F, H, G), Maxwell relations, microcanonical/canonical/grand-canonical ensembles, Jaynes MaxEnt, quantum Bose/Fermi gases, Ising models, and Landau phase transitions.
+- **Non-Equilibrium Statistical Mechanics, Kinetic Theory, and Renormalization Group** (`sci.non-equilibrium-stat-mech-and-renormalization`, `D13`, status: `planned`, `prose + compute`) — Boltzmann transport and H-theorem, Langevin/Fokker-Planck equations, fluctuation-dissipation, Jarzynski & Crooks fluctuation theorems, Kadanoff/Wilson renormalization group, critical exponents, and conformal invariance.
+- **Quantum Field Theory, Non-Abelian Gauge Theories, and Standard Model Structure** (`sci.quantum-field-theory-and-standard-model`, `D14`, status: `planned`, `prose`) — Wightman/Osterwalder-Schrader axioms vs. effective field theory, canonical & functional quantization, Feynman perturbation, renormalization & beta functions, Yang-Mills SU(3)xSU(2)xU(1), Higgs mechanism, anomalies, and Yang-Mills mass gap open problem.
+
+### Part 04 — Chemistry, Biophysics, Evolution, Neuroscience & Earth Systems (`04-chemical-biological-and-earth-systems`)
+
+- **Electronic Structure, Molecular Thermodynamics, and Chemical Reaction Networks** (`sci.quantum-chemistry-and-reaction-kinetics`, `D13`, status: `planned`, `prose + compute`) — Born-Oppenheimer approximation, Hartree-Fock, Hohenberg-Kohn DFT, transition-state theory, Chemical Master Equation, mass-action deficiency theory (Feinberg), and oscillatory/autocatalytic networks.
+- **Molecular Biophysics, Cellular Energetics, and Systems Biology** (`sci.biophysics-and-molecular-systems`, `D14`, status: `planned`, `prose + compute`) — Low-Reynolds cellular physics, polymer mechanics, conformational energy landscapes, molecular motors, kinetic proofreading thermodynamic-error bounds, gene regulatory dynamics, and morphogenesis.
+- **Population Genetics, Stochastic Coalescence, and Mathematical Evolution** (`sci.evolutionary-dynamics-and-population-genetics`, `D15`, status: `planned`, `prose + compute`) — Wright-Fisher and Moran processes, Kimura diffusion approximation, Kingman coalescent, Price equation, Fisher Fundamental Theorem, quasispecies error thresholds, and adaptive landscapes.
+- **Biophysical Neural Dynamics and Planetary/Climate Dynamical Systems** (`sci.computational-neuroscience-and-earth-climate`, `D15`, status: `planned`, `prose + compute`) — Hodgkin-Huxley membrane excitability, neural population mean-field dynamics, efficient sensory coding; geophysical rotating Navier-Stokes, radiative-convective balance, climate bifurcation tipping points, and predictability horizons.

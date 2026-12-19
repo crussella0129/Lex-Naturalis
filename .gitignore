@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Lean 4 / Lake
+formal/.lake/
+formal/build/
+
+# Generated build outputs (except tracked docs/indices)
+build/
+dist/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
