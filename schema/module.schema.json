@@ -21,7 +21,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^(logic|math|comp|sci|eng|econ|ai)\\.[a-z0-9-]+$",
+      "pattern": "^(logic|math|comp|phys|bio|eng|econ|hum|ai)\\.[a-z0-9-]+$",
       "description": "Globally unique module identifier prefixed by stratum namespace."
     },
     "title": {
@@ -34,10 +34,12 @@
         "01-logic-and-foundations",
         "02-mathematics-and-geometry",
         "03-computation-and-information",
-        "04-natural-sciences",
-        "05-engineering-and-control",
-        "06-economics-and-game-theory",
-        "07-artificial-intelligence"
+        "04-physical-and-earth-sciences",
+        "05-life-and-cognitive-sciences",
+        "06-engineering-and-control",
+        "07-economics-and-game-theory",
+        "08-human-systems-law-and-epistemology",
+        "09-artificial-intelligence"
       ]
     },
     "part": {
@@ -77,7 +79,7 @@
       "type": "array",
       "items": {
         "type": "string",
-        "pattern": "^(logic|math|comp|sci|eng|econ|ai)\\.[a-z0-9-]+$"
+        "pattern": "^(logic|math|comp|phys|bio|eng|econ|hum|ai)\\.[a-z0-9-]+$"
       },
       "uniqueItems": true
     },

@@ -1,11 +1,12 @@
 # Stratum II: Pure Mathematics & Geometry
 
-Constructs the core structural interfaces of algebra, geometry, topology, analysis, dynamical systems, and probability that serve as the universal typeclasses of science, computation, engineering, economics, and intelligence.
+Constructs the core structural interfaces of combinatorics, algebra, geometry, topology, analysis, dynamical systems, and probability that serve as the universal typeclasses of natural science, life, engineering, economics, human systems, and AI.
 
 ## Parts & Canonical Modules
 
-### Part 01 — Algebra, Representations & Number Theory (`01-algebra-and-number-theory`)
+### Part 01 — Combinatorics, Algebra, Representations & Number Theory (`01-discrete-algebra-and-number-theory`)
 
+- **Enumerative/Extremal Combinatorics, Graph Theory, and Matroids** (`math.combinatorics-and-graph-theory`, `D5`, status: `planned`, `prose + lean4`) — Generating functions, posets & Möbius inversion, pigeonhole & Ramsey theory, Turán/Szemerédi extremal graph regularity, planar/topological graphs, matroid duality, and probabilistic method foundations.
 - **Linear, Bilinear, and Multilinear Tensor Algebra** (`math.linear-and-multilinear-algebra`, `D5`, status: `planned`, `prose + lean4`) — Vector spaces, duality, canonical forms (Jordan, rational, SVD), inner product spaces, spectral theorem in finite dimensions, tensor products, exterior and Clifford algebras.
 - **Group Theory, Lie Algebras, and Representation Theory** (`math.groups-and-representations`, `D6`, status: `planned`, `prose + lean4`) — Group actions, Sylow theory, solvable/nilpotent groups, character theory, Schur's lemma, Maschke's theorem, Peter-Weyl intuition, and finite/Lie representation theory.
 - **Rings, Modules, Fields, and Galois Theory** (`math.rings-modules-and-galois-theory`, `D7`, status: `planned`, `prose + lean4`) — PIDs, UFDs, structure theorem for finitely generated modules, field extensions, Fundamental Theorem of Galois Theory, solvability by radicals, and infinite Galois theory.

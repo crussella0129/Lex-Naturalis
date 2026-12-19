@@ -1,9 +1,11 @@
-version: "1.0.0"
+version: "1.1.0"
 description: >
-  Registry of Epistemic Types for Lex-Naturalis. Every module and major claim
-  declares its epistemic judgment family so deductive theorems, falsifiable
-  natural laws, algorithmic guarantees, engineering designs, and strategic
-  agent models are never conflated.
+  Registry of Epistemic Types for Lex-Naturalis across 7 epistemic families
+  (Formal, Empirical, Computational, Engineering, Normative, Meta, Frontier).
+  Every module and major claim declares its epistemic judgment family so
+  deductive theorems, falsifiable physical laws, functional biological
+  mechanisms, algorithmic guarantees, engineering designs, strategic/deontic
+  norms, and meta-scientific measurement principles are never conflated.
 
 types:
   Formal::Axiom:
@@ -47,11 +49,21 @@ types:
 
   Empirical::Model:
     family: Empirical
-    summary: "Idealized mathematical or stochastic dynamical representation of a physical, chemical, biological, or geophysical system."
+    summary: "Idealized mathematical or stochastic dynamical representation of a physical, chemical, planetary, ecological, or social system."
     truth_criterion: "Asymptotic approximation fidelity and out-of-sample empirical calibration within its simplifying regime."
     mandatory_disclosures:
       - "State variables, parameters, and neglected degrees of freedom"
       - "Regime of validity and breakdown boundary"
+    companion_policy: "compute_selective"
+
+  Empirical::FunctionalMechanism:
+    family: Empirical
+    summary: "Biophysical, physiological, neural, or cognitive mechanism combining physical causality with adaptive/homeostatic function."
+    truth_criterion: "Experimental causal intervention validity paired with thermodynamic/biophysical feasibility and evolutionary or neutral-drift baseline."
+    mandatory_disclosures:
+      - "Physical/molecular/neural causal substrate and resource bounds"
+      - "Homeostatic invariant, teleonomic function, or selective regime (explicitly tested against non-adaptive neutral nulls)"
+      - "Pathology, dysregulation, or breakdown regime"
     companion_policy: "compute_selective"
 
   Computational::Algorithm:
@@ -75,7 +87,7 @@ types:
 
   Engineering::SystemSpec:
     family: Engineering
-    summary: "Feedback, estimation, structural, communication, or robotic system architecture synthesized to satisfy performance specs."
+    summary: "Feedback, estimation, structural, communication, process, or robotic system architecture synthesized to satisfy performance specs."
     truth_criterion: "Closed-loop stability, disturbance rejection, safety invariance, and realizability under physical constraints."
     mandatory_disclosures:
       - "Plant/environment uncertainty class"
@@ -85,7 +97,7 @@ types:
 
   Engineering::Tradeoff:
     family: Engineering
-    summary: "Fundamental impossibility or conservation bound governing engineered systems (e.g., Bode integral, Carnot, Cramér-Rao, CAP)."
+    summary: "Fundamental impossibility or conservation bound governing engineered systems (e.g., Bode integral, Carnot, Cramér-Rao, CAP, Landauer)."
     truth_criterion: "Mathematical derivation from physical/informational axioms characterizing the Pareto frontier of achievable designs."
     mandatory_disclosures:
       - "Competing performance metrics"
@@ -94,8 +106,8 @@ types:
 
   Normative::Decision:
     family: Normative
-    summary: "Axiomatic theory of individual preference, belief updating, or rational choice under uncertainty."
-    truth_criterion: "Representation theorem linking behavioral axioms to utility/probability functionals, paired with descriptive limits."
+    summary: "Axiomatic theory of individual preference, belief updating, or rational/bounded choice under uncertainty."
+    truth_criterion: "Representation theorem linking behavioral axioms to utility/probability functionals, paired with descriptive cognitive limits."
     mandatory_disclosures:
       - "Choice domain and behavioral axioms"
       - "Known empirical anomalies or bounded-rationality departures"
@@ -103,7 +115,7 @@ types:
 
   Normative::Equilibrium:
     family: Normative
-    summary: "Fixed-point consistency solution concept for interacting strategic agents or market clearing."
+    summary: "Fixed-point consistency solution concept for interacting strategic agents, institutions, or market clearing."
     truth_criterion: "Existence, uniqueness/multiplicity, stability under learning dynamics, and sensitivity to epistemic assumptions."
     mandatory_disclosures:
       - "Agent signature (preferences, action spaces, information partitions, rationality/compute bounds)"
@@ -112,12 +124,31 @@ types:
 
   Normative::Mechanism:
     family: Normative
-    summary: "Institutional rule, auction, contract, or social choice mapping designed to align private incentives with systemic goals."
+    summary: "Institutional rule, auction, contract, voting procedure, or governance protocol aligning private incentives with systemic goals."
     truth_criterion: "Incentive compatibility, individual rationality, budget/efficiency properties, or impossibility characterization."
     mandatory_disclosures:
       - "Private type space and commitment/enforcement assumptions"
       - "Vulnerability to collusion, renegotiation, or misspecified beliefs"
     companion_policy: "lean_or_compute_selective"
+
+  Normative::Deontic:
+    family: Normative
+    summary: "Jurisprudential, constitutional, ethical, or safety-constraint system governing obligations, permissions, rights, powers, or welfare axioms."
+    truth_criterion: "Deontic consistency, conflict-resolution determinacy under defeasible priority rules, and characterization of axiomatic compatibilities/impossibilities."
+    mandatory_disclosures:
+      - "Normative primitives and bearer/counterparty signature (e.g., Hohfeldian jural relations or welfare domain)"
+      - "Priority / defeasibility rules resolving conflicting obligations"
+      - "Known impossibility barriers (e.g., Chisholm paradoxes, Arrhenius population bounds)"
+    companion_policy: "lean_selective"
+
+  Meta::EpistemicPrinciple:
+    family: Meta
+    summary: "Representational measurement, scientific identifiability, confirmation/falsification, or formal expressivity principle bridging models and reality."
+    truth_criterion: "Invariance under admissible scale automorphisms and exact characterization of observational equivalence / underdetermination classes."
+    mandatory_disclosures:
+      - "Empirical relational structure and admissible scale-invariance group"
+      - "Identifiability conditions vs. underdetermination / unobservability boundary"
+    companion_policy: "lean_or_prose"
 
   Frontier::Conjecture:
     family: Frontier
@@ -130,7 +161,7 @@ types:
 
   Frontier::OpenProblem:
     family: Frontier
-    summary: "Active PhD/research boundary spanning open mathematical, empirical, algorithmic, or engineering challenges."
+    summary: "Active PhD/research boundary spanning open mathematical, empirical, algorithmic, institutional, or engineering challenges."
     truth_criterion: "Clear scoping of what remains unknown, competing research programs, and decisive benchmarks or experiments."
     mandatory_disclosures:
       - "Precise barrier separating current theorems/models from the frontier"

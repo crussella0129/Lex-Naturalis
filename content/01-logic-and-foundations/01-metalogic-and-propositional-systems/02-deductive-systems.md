@@ -185,9 +185,9 @@ For any propositional formula $A \in \mathrm{Form}(\mathcal{V})$ and context $\G
 ### 2.3 Cross-Stratum Instantiations (`trait.deductive-consequence`, `trait.boolean-heyting-lattice`)
 
 - **Stratum II (`math.point-set-topology`)**: The open sets $\mathcal{O}(X)$ of any topological space $X$ form a complete **Heyting algebra** (`trait.boolean-heyting-lattice`) where implication is $U \Rightarrow V := \mathrm{int}((X \setminus U) \cup V)$ and $\neg U = \mathrm{int}(X \setminus U)$. Because $\mathcal{O}(\mathbb{R})$ satisfies $U \cup \mathrm{int}(\mathbb{R} \setminus U) \neq \mathbb{R}$ for $U = (0, \infty)$ (the boundary point $0$ is missing!), spatial topology obeys *intuitionistic* logic naturally!
-- **Stratum III & V (`comp.programming-languages-and-verification`, `eng.cyber-physical-and-fault-tolerant-systems`)**: Type checkers, Hoare/separation logic verifiers, and proof-carrying safety controllers for autonomous aircraft implement `trait.deductive-consequence`.
-- **Stratum VI (`econ.social-choice-and-impossibility-theorems`)**: Doctrinal Paradoxes and **Judgment Aggregation** generalize Arrow's Impossibility Theorem directly to multi-agent aggregation of deductively closed theory sets $\{ \varphi \mid \Gamma_i \vdash \varphi \}$.
-- **Stratum VII (`ai.automated-reasoning-sat-smt-and-neural-proving`)**: Sequent and resolution calculi power SAT/SMT solvers and Lean 4 neural proof search.
+- **Stratum III & VI (`comp.programming-languages-and-verification`, `eng.cyber-physical-and-fault-tolerant-systems`)**: Type checkers, Hoare/separation logic verifiers, and proof-carrying safety controllers for autonomous aircraft implement `trait.deductive-consequence`.
+- **Stratum VII & VIII (`econ.social-choice-and-impossibility-theorems`, `hum.formal-jurisprudence-and-constitutional-systems`)**: Doctrinal Paradoxes, **Judgment Aggregation**, and defeasible legal deduction generalize Arrow's Impossibility Theorem and formal consequence to multi-agent institutional and jurisprudential systems.
+- **Stratum IX (`ai.automated-reasoning-sat-smt-and-neural-proving`)**: Sequent and resolution calculi power SAT/SMT solvers and Lean 4 neural proof search.
 
 ---
 
@@ -218,7 +218,7 @@ Dropping subsets of these structural rules transforms logic from a theory of *et
 - **Girard's Linear Logic** (drops *both* Weakening and Contraction): Every hypothesis $A$ must be consumed **exactly once**! Conjunction splits into multiplicative tensor $A \otimes B$ ("have *both* simultaneously") and additive with $A \mathbin{\&} B$ ("choose *one* to extract"), linked to linear implication $A \multimap B$. Classical unrestricted reuse is recovered locally via the explicit exponential modality $!A$ ("of course $A$"). Notice how directly Linear Logic models quantum no-cloning ($|\psi\rangle$ cannot be contracted!), chemical reaction stoichiometry, and money/asset conservation!
 - **Affine Logic** (keeps Weakening, drops Contraction — each resource used *at most once*): The logical backbone of **Rust's ownership and move type system**!
 - **Relevant Logic** (drops Weakening, keeps Contraction — every hypothesis must actually be *used at least once* to deduce the conclusion, outlawing vacuous implications like $\bot \to B$ or $A \to (B \to B)$).
-- **Lambek Calculus** (drops Weakening, Contraction, *and* Exchange): Non-commutative directional implications $A \backslash B$ and $B / A$, forming the exact algebraic foundation of **Categorial Grammar** in linguistics (`econ.formal-linguistics-and-epistemology`).
+- **Lambek Calculus** (drops Weakening, Contraction, *and* Exchange): Non-commutative directional implications $A \backslash B$ and $B / A$, forming the exact algebraic foundation of **Categorial Grammar** in linguistics (`hum.formal-syntax-and-computational-grammars`).
 
 ---
 

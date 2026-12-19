@@ -1,6 +1,6 @@
 # Lex-Naturalis — Lean 4 Formalization Workspace (`formal/`)
 
-This workspace houses selective machine-checked **Lean 4** formalizations for deductive modules across `Lex-Naturalis` (Stratum I Foundations, Stratum II Core Algebra/Topology/Analysis/Probability, Stratum III Computability & Program Verification, and Stratum VI Discrete Axiomatic Game Theory & Social Choice).
+This workspace houses selective machine-checked **Lean 4** formalizations for deductive modules across `Lex-Naturalis` (Stratum I Foundations, Stratum II Core Combinatorics/Algebra/Topology/Analysis/Probability, Stratum III Computability & Program Verification, Stratum VI Cyber-Physical Safety Logic, Stratum VII Discrete Axiomatic Game Theory & Social Choice, and Stratum VIII Formal Grammars, Hohfeldian/Deontic Jurisprudence & Welfare Axiology).
 
 ## Design Principles
 

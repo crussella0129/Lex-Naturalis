@@ -164,8 +164,8 @@ Observe the conceptual punchline of Lambek's Lemma: **Initiality (Structural Rec
 ### 2.2 Cross-Stratum Instantiations
 
 - **Stratum III (`comp.programming-languages-and-verification`)**: Abstract Syntax Trees (ASTs) of programming languages are initial algebras; compositional denotational semantics $\llbracket - \rrbracket$ are catamorphisms (`trait.initial-semantics`). Concrete text parsing solves the exact inverse problem of constructing a left-inverse to a serialization map $\mathrm{print} : \mathrm{AST} \to \Sigma^*$.
-- **Stratum VI (`econ.formal-linguistics-and-epistemology`)**: Montague's principle of compositionality in formal linguistics asserts precisely that natural-language semantic interpretation is an algebra homomorphism from syntactic derivation trees into a typed $\lambda$-calculus semantic algebra.
-- **Stratum VII (`ai.automated-reasoning-sat-smt-and-neural-proving`)**: Hash-consing / Directed Acyclic Graph (DAG) formula sharing compresses exponential syntactic trees ($\mathrm{size}(\varphi)$) into compact shared graphs while preserving the initial-algebra value semantics via memoized folds.
+- **Stratum VIII (`hum.compositional-semantics-and-game-pragmatics`)**: Montague's principle of compositionality in formal linguistics asserts precisely that natural-language semantic interpretation is an algebra homomorphism from syntactic derivation trees into a typed $\lambda$-calculus semantic algebra.
+- **Stratum IX (`ai.automated-reasoning-sat-smt-and-neural-proving`)**: Hash-consing / Directed Acyclic Graph (DAG) formula sharing compresses exponential syntactic trees ($\mathrm{size}(\varphi)$) into compact shared graphs while preserving the initial-algebra value semantics via memoized folds.
 
 ---
 

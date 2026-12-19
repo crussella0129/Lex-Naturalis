@@ -90,7 +90,7 @@ def render_master_syllabus(
     depths: dict[str, int],
 ) -> str:
     lines: list[str] = [
-        "# Lex-Naturalis — Master Seven-Stratum Syllabus",
+        f"# Lex-Naturalis — Master {len(syllabus['strata'])}-Stratum Syllabus",
         "",
         "This document is compiled from [schema/syllabus.yaml](file:///c:/Users/charl/Lex-Naturalis/schema/syllabus.yaml) and synchronized with authored chapters under `content/`. Every module listed below participates in the global **Typed Taxonomic DAG** validated by `tools/validate_corpus.py`.",
         "",
@@ -189,7 +189,7 @@ def render_concept_graph(
         "",
         "## 1. Corpus Overview",
         "",
-        f"- **Total Canonical Modules**: `{len(modules)}` across 7 Ontological Strata",
+        f"- **Total Canonical Modules**: `{len(modules)}` across {len(syllabus['strata'])} Ontological Strata",
         f"- **Authored Full-Depth (`T0`–`T4`) Modules**: `{len(authored)}`",
         f"- **Global Prerequisite Edges**: `{total_edges}` (verified acyclic)",
         f"- **Maximum Topological Derivation Depth**: `D{max_depth}` (from primitive syntax `D0` to PhD multi-domain capstones)",
@@ -299,7 +299,7 @@ def main() -> None:
     parser.add_argument(
         "--sync-indices",
         action="store_true",
-        help="Generate/update _index.md manifests and part folders across all 7 strata.",
+        help="Generate/update _index.md manifests and part folders across all ontological strata.",
     )
     args = parser.parse_args()
 

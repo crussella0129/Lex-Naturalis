@@ -1,9 +1,9 @@
-version: "1.0.0"
+version: "1.1.0"
 description: >
-  Registry of Structural Traits (Mathematical Interfaces / Typeclasses) in
-  Lex-Naturalis. Defined in foundational strata (I-III) and implemented across
-  physical sciences, engineering, economics, game theory, and AI to turn loose
-  disciplinary analogies into rigorous functorial instantiations.
+  Registry of 25 Structural Traits (Mathematical Interfaces / Typeclasses) in
+  Lex-Naturalis. Defined at their canonical origin modules and implemented across
+  all nine ontological strata to turn informal disciplinary analogies into
+  rigorous functorial instantiations.
 
 traits:
   trait.inductive-algebra:
@@ -14,7 +14,7 @@ traits:
     cross_stratum_roles:
       - "Formal syntax trees and AST semantics (Strata I, III)"
       - "Recursive data structures and inductive dependent types (Stratum III)"
-      - "Compositional syntactic structure in formal linguistics and symbolic AI (Strata VI, VII)"
+      - "Generative/categorial syntax in human language and symbolic AI (Strata VIII, IX)"
 
   trait.initial-semantics:
     title: "Homomorphic Valuation & Syntax-Semantics Adjunction"
@@ -24,7 +24,7 @@ traits:
     cross_stratum_roles:
       - "Truth valuations and Tarskian model theory (Stratum I)"
       - "Denotational semantics and compiler correctness (Stratum III)"
-      - "Epistemic Kripke/Aumann belief models in game theory (Stratum VI)"
+      - "Montague compositional natural-language semantics (Stratum VIII)"
 
   trait.deductive-consequence:
     title: "Closure Operator & Formal Consequence Relation"
@@ -33,8 +33,8 @@ traits:
     signature: "Tarski consequence relation |- satisfying reflexivity, monotonicity (or substructural control), and cut/transitivity."
     cross_stratum_roles:
       - "Natural deduction and sequent calculi (Stratum I)"
-      - "Type checking, Hoare logic, and automated theorem proving (Strata III, VII)"
-      - "Common-knowledge deduction and rationalizability (Stratum VI)"
+      - "Type checking, Hoare logic, and safety-critical cyber-physical proofs (Strata III, VI)"
+      - "Judgment aggregation, legal defeasible deduction, and automated theorem proving (Strata VII, VIII, IX)"
 
   trait.boolean-heyting-lattice:
     title: "Boolean & Heyting Algebraic Duality"
@@ -44,7 +44,17 @@ traits:
     cross_stratum_roles:
       - "Lindenbaum-Tarski algebras for intuitionistic and classical logic (Stratum I)"
       - "Open-set frames / locales in point-free topology (Stratum II)"
-      - "Event sigma-algebras and switching/circuit synthesis (Strata II, III, V)"
+      - "Circuit synthesis and social-choice ultrafilter algebras (Strata III, VI, VII)"
+
+  trait.kripke-modal-frame:
+    title: "Relational & Neighborhood Modal Accessibility Frame"
+    origin_stratum: "01-logic-and-foundations"
+    origin_module: "logic.modal-temporal-and-epistemic-logics"
+    signature: "Relational frame (W, {R_i}) interpreting indexed modal operators []_i via accessibility neighborhoods across possible states/worlds."
+    cross_stratum_roles:
+      - "Alethic, provability, temporal (LTL/CTL), epistemic, and deontic modal logics (Stratum I)"
+      - "Distributed knowledge, model checking, and cyber-physical temporal specifications (Strata III, VI)"
+      - "Harsanyi/Aumann interactive epistemology in games and Hohfeldian deontic legal systems (Strata VII, VIII, IX)"
 
   trait.galois-adjunction:
     title: "Adjunction & Galois Connection"
@@ -56,6 +66,16 @@ traits:
       - "Galois correspondence of fields/groups and free-forgetful functors (Stratum II)"
       - "Abstract interpretation in static program analysis (Stratum III)"
 
+  trait.combinatorial-matroid-graph:
+    title: "Combinatorial Incidence, Graph Topology & Matroid Independence"
+    origin_stratum: "02-mathematics-and-geometry"
+    origin_module: "math.combinatorics-and-graph-theory"
+    signature: "Finite/infinite relational complexes, graph Laplacians/cuts, and matroid exchange systems (E, I) governing greedy & dual structures."
+    cross_stratum_roles:
+      - "Extremal combinatorics, network flows, and matroid optimization (Strata II, III)"
+      - "Kirchhoff/Tellegen electrical circuit topology and chemical/ecological food-web graphs (Strata IV, V, VI)"
+      - "Social, trade, and institutional networks (Stratum VIII)"
+
   trait.group-symmetry:
     title: "Symmetry Group Action & Invariant Equivariance"
     origin_stratum: "02-mathematics-and-geometry"
@@ -63,8 +83,8 @@ traits:
     signature: "Group action G x X -> X inducing invariants f(g.x) = f(x) and equivariant maps f(g.x) = rho(g) f(x)."
     cross_stratum_roles:
       - "Klein Erlangen geometry and Galois symmetries (Stratum II)"
-      - "Noether conservation laws, gauge symmetries, and Lorentz/Poincare invariance (Stratum IV)"
-      - "SE(3) robotic kinematics and geometric/equivariant deep learning (Strata V, VII)"
+      - "Noether conservation laws, crystal space groups, and gauge/Lorentz symmetries (Stratum IV)"
+      - "SE(3) robotic kinematics and geometric/equivariant deep learning (Strata VI, IX)"
 
   trait.linear-operator-spectrum:
     title: "Linear Operator & Spectral Decomposition"
@@ -72,9 +92,9 @@ traits:
     origin_module: "math.functional-analysis-and-operators"
     signature: "Bounded/unbounded linear operator T : H -> H analyzed via spectrum sigma(T) and spectral measure."
     cross_stratum_roles:
-      - "Normal modes, Sturm-Liouville PDEs, and quantum observables (Strata II, IV)"
-      - "LTI system poles, transfer matrices, and spectral graph theory (Strata V, VI)"
-      - "Kernel methods, covariance PCA, and neural tangent operators (Stratum VII)"
+      - "Normal modes, Sturm-Liouville PDEs, quantum observables, and solid-state band spectra (Strata II, IV)"
+      - "LTI system poles, transfer matrices, and spectral network centrality (Strata VI, VIII)"
+      - "Kernel operators, covariance PCA, and neural tangent spectra (Stratum IX)"
 
   trait.metric-topological-space:
     title: "Topological Continuity, Compactness & Completeness"
@@ -83,8 +103,8 @@ traits:
     signature: "Open-set or metric structure supporting convergence, compactness existence arguments, and contraction mappings."
     cross_stratum_roles:
       - "Extreme value and fixed-point existence theorems (Stratum II)"
-      - "Compactness of logic models and domain topologies in semantics (Strata I, III)"
-      - "Existence of optimal controls and economic equilibria (Strata V, VI)"
+      - "Topological phases of matter and domain topologies in semantics (Strata III, IV)"
+      - "Compactness existence of optimal controls and Arrow-Debreu equilibria (Strata VI, VII)"
 
   trait.measure-integration:
     title: "Measure Space, Sigma-Algebra & Lebesgue Integration"
@@ -94,7 +114,7 @@ traits:
     cross_stratum_roles:
       - "Kolmogorov probability foundations and ergodic theory (Stratum II)"
       - "Phase-space Liouville measures and statistical ensembles (Stratum IV)"
-      - "Statistical learning risk functionals and martingale pricing measures (Strata VI, VII)"
+      - "Statistical learning risk functionals and martingale pricing measures (Strata VII, IX)"
 
   trait.riemannian-manifold:
     title: "Smooth & Riemannian Manifold Geometry"
@@ -103,8 +123,8 @@ traits:
     signature: "Smooth manifold M equipped with metric tensor g, Levi-Civita connection, geodesics, and curvature tensors."
     cross_stratum_roles:
       - "Pseudo-Riemannian spacetime in General Relativity (Stratum IV)"
-      - "Configuration-space dynamics in robotics and continuum elasticity (Strata IV, V)"
-      - "Fisher-Rao information geometry and natural gradient optimization (Strata II, VII)"
+      - "Configuration-space dynamics in robotics and continuum elasticity (Strata IV, VI)"
+      - "Fisher-Rao information geometry and natural gradient optimization (Strata II, IX)"
 
   trait.symplectic-flow:
     title: "Symplectic Structure & Hamiltonian Phase Flow"
@@ -113,8 +133,8 @@ traits:
     signature: "Closed non-degenerate 2-form omega on M generating volume-preserving Hamiltonian vector fields X_H via i_{X_H} omega = dH."
     cross_stratum_roles:
       - "Hamiltonian mechanics, Poisson brackets, and Liouville theorem (Stratum IV)"
-      - "Pontryagin costate Hamiltonian flows in optimal control (Stratum V)"
-      - "Hamiltonian Monte Carlo (HMC) and symplectic numerical integrators (Strata III, VII)"
+      - "Pontryagin costate Hamiltonian flows in optimal control (Stratum VI)"
+      - "Hamiltonian Monte Carlo (HMC) and symplectic numerical integrators (Strata III, IX)"
 
   trait.variational-principle:
     title: "Variational Stationarity & Euler-Lagrange Equations"
@@ -123,8 +143,8 @@ traits:
     signature: "Action or energy functional J[u] = int L(x, u, Du) dx whose stationary points satisfy delta J[u] = 0."
     cross_stratum_roles:
       - "Geodesics and minimal surfaces in geometry (Stratum II)"
-      - "Hamilton's Principle of Stationary Action in mechanics, electrodynamics, and field theory (Stratum IV)"
-      - "Optimal control functionals, Ramsey growth, and variational free energy / ELBO (Strata V, VI, VII)"
+      - "Stationary action in mechanics, electrodynamics, GR, QFT, and DFT electronic structure (Stratum IV)"
+      - "Optimal control functionals, macroeconomic Ramsey growth, and variational free energy / ELBO (Strata VI, VII, IX)"
 
   trait.legendre-fenchel-duality:
     title: "Convexity & Legendre-Fenchel Conjugate Duality"
@@ -133,8 +153,28 @@ traits:
     signature: "Biconjugate pairing f^*(y) = sup_x (<y,x> - f(x)) translating primal constraints/potentials into dual prices/momenta."
     cross_stratum_roles:
       - "Lagrangian <-> Hamiltonian mechanics and Thermodynamic potentials (U, F, H, G) (Stratum IV)"
-      - "Lagrangian/KKT optimization duality and rate-distortion / large-deviation Cramér functions (Strata II, III)"
-      - "Utility <-> Expenditure and Production <-> Cost duality with shadow prices (Stratum VI)"
+      - "Metabolic flux-balance LP duality and rate-distortion / Cramér large deviations (Strata II, III, V)"
+      - "Consumer/Producer expenditure-cost duality and shadow prices in economics (Stratum VII)"
+
+  trait.reaction-diffusion-stoichiometry:
+    title: "Stoichiometric Reaction Networks & Spatial Reaction-Diffusion"
+    origin_stratum: "04-physical-and-earth-sciences"
+    origin_module: "phys.quantum-chemistry-and-reaction-kinetics"
+    signature: "Coupled balance du/dt = S v(u) + D Laplacian(u) governing conserved moieties, multistability, oscillations, and pattern formation."
+    cross_stratum_roles:
+      - "Chemical reaction network deficiency theory and catalysis (Stratum IV)"
+      - "Metabolic networks, Turing morphogenesis, Hodgkin-Huxley neural waves, and SIR spatial epidemics (Stratum V)"
+      - "Chemical process reactors and spatial urban/social contagion (Strata VI, VIII)"
+
+  trait.evolutionary-replicator:
+    title: "Evolutionary Selection, Price Covariance & Replicator-Mutator Dynamics"
+    origin_stratum: "05-life-and-cognitive-sciences"
+    origin_module: "bio.evolutionary-dynamics-and-population-genetics"
+    signature: "Population trait/frequency evolution d(x_i)/dt = x_i (f_i(x) - f_bar(x)) + mutation/drift coupling fitness covariance to change."
+    cross_stratum_roles:
+      - "Darwinian population genetics, viral quasispecies, and somatic cancer evolution (Stratum V)"
+      - "Evolutionary game theory and adaptive market selection (Stratum VII)"
+      - "Cultural, linguistic, and institutional evolution, plus multi-agent population training (Strata VIII, IX)"
 
   trait.markov-kernel:
     title: "Markov Transition Kernel & Semigroup Evolution"
@@ -142,9 +182,9 @@ traits:
     origin_module: "math.stochastic-processes-and-ito"
     signature: "Probability kernel P(x, dy) satisfying Chapman-Kolmogorov semigroup composition, stationary distributions, and mixing."
     cross_stratum_roles:
-      - "Master equations, Langevin/Fokker-Planck dynamics, and chemical kinetics (Stratum IV)"
-      - "Hidden Markov filtering, Kalman/particle observers (Stratum V)"
-      - "Markov Decision Processes (MDPs), dynamic macro models, MCMC, and diffusion generative models (Strata VI, VII)"
+      - "Langevin/Fokker-Planck dynamics, chemical master equations, and Wright-Fisher coalescence (Strata IV, V)"
+      - "Kalman/particle state observers and queuing networks (Stratum VI)"
+      - "MDPs, HANK macro dynamics, MCMC, and score-based diffusion generative models (Strata VII, IX)"
 
   trait.martingale-filtration:
     title: "Filtered Information Flow & Martingale Conservation"
@@ -153,8 +193,8 @@ traits:
     signature: "Adapted process (M_t) over filtration (F_t) satisfying E[M_t | F_s] = M_s, optional stopping, and concentration."
     cross_stratum_roles:
       - "Stochastic integration and concentration inequalities (Stratum II)"
-      - "Bayesian belief martingales and Bayesian persuasion (Stratum VI)"
-      - "Fundamental Theorem of Asset Pricing (arbitrage-free equivalent martingale measures) and RL TD-martingales (Strata VI, VII)"
+      - "Sequential Bayesian belief updating, perceptual drift-diffusion evidence accumulation, and persuasion (Strata V, VII)"
+      - "Arbitrage-free equivalent martingale pricing measures (Stratum VII)"
 
   trait.fixed-point-equilibrium:
     title: "Fixed-Point Operator & Equilibrium Consistency"
@@ -162,9 +202,9 @@ traits:
     origin_module: "math.functional-analysis-and-operators"
     signature: "Self-map or correspondence T : X -> P(X) admitting x in T(x) via Banach contraction, Brouwer, Kakutani, or Tarski theorems."
     cross_stratum_roles:
-      - "Denotational recursion fixed points (Knaster-Tarski / Scott) and ODE existence (Picard-Lindelof) (Strata II, III)"
-      - "Self-consistent mean-field approximations in statistical physics (Stratum IV)"
-      - "Nash equilibrium, Walrasian general equilibrium, and Bellman optimality fixed points (Strata VI, VII)"
+      - "Denotational recursion fixed points, ODE existence, and self-consistent mean-field physics (Strata II, III, IV)"
+      - "Ecological coexistence equilibria and neural attractor states (Stratum V)"
+      - "Nash equilibrium, Walrasian general equilibrium, institutional stability, and Bellman optimality (Strata VII, VIII, IX)"
 
   trait.information-divergence:
     title: "Entropy, Relative Entropy & Information Geometry"
@@ -172,19 +212,19 @@ traits:
     origin_module: "comp.shannon-information-theory"
     signature: "f-divergence / KL divergence D_KL(P || Q) >= 0 satisfying data-processing monotonicity and chain rules."
     cross_stratum_roles:
-      - "Source/channel coding limits and hypothesis testing (Stein/Chernoff) (Strata II, III)"
-      - "Boltzmann/Gibbs entropy, second law, and fluctuation theorems (Stratum IV)"
-      - "PAC-Bayes generalization bounds, cross-entropy/ELBO training, and rational inattention (Strata VI, VII)"
+      - "Source/channel coding limits, Boltzmann/Gibbs entropy, and fluctuation theorems (Strata III, IV)"
+      - "Sensory efficient coding, kinetic proofreading bounds, and psychophysical discrimination (Stratum V)"
+      - "Rational inattention, Bayesian confirmation theory, PAC-Bayes bounds, and ELBO/cross-entropy learning (Strata VII, VIII, IX)"
 
   trait.feedback-lyapunov-stability:
-    title: "Lyapunov Energy Descent & Feedback Stabilization"
-    origin_stratum: "05-engineering-and-control"
+    title: "Lyapunov Energy Descent, Homeostasis & Feedback Stabilization"
+    origin_stratum: "06-engineering-and-control"
     origin_module: "eng.state-space-and-lyapunov-stability"
-    signature: "Positive-definite storage/Lyapunov function V(x) with dV/dt <= -W(x) certifying asymptotic stability or dissipativity."
+    signature: "Positive-definite storage/Lyapunov function V(x) with dV/dt <= -W(x) certifying asymptotic stability, invariance, or dissipativity."
     cross_stratum_roles:
-      - "Dissipative dynamical systems and H-theorem entropy production (Strata II, IV)"
-      - "Nonlinear control stabilization, passivity, and ISS robustness (Stratum V)"
-      - "Gradient-flow convergence in optimization, evolutionary game stability, and safe RL (Strata III, VI, VII)"
+      - "Non-equilibrium entropy production and physiological/homeostatic cybernetic regulation (Strata IV, V)"
+      - "Nonlinear control stabilization, passivity, and safety barrier certificates (Stratum VI)"
+      - "Optimization gradient flows, evolutionary stability, and formal AI safety shields (Strata III, VII, IX)"
 
   trait.computational-reduction:
     title: "Resource-Bounded Morphism & Hardness Reduction"
@@ -192,9 +232,9 @@ traits:
     origin_module: "comp.computability-and-turing"
     signature: "Resource-bounded translation f : A -> B preserving problem instances so tractability transfers backward and hardness forward."
     cross_stratum_roles:
-      - "Undecidability and NP/PSPACE/PPAD completeness classifications (Stratum III)"
-      - "PPAD-hardness of computing Nash and market equilibria (Strata III, VI)"
-      - "Cryptographic security reductions and computational learning hardness (Strata III, VII)"
+      - "Undecidability and NP/PSPACE/PPAD/BQP completeness classifications (Stratum III)"
+      - "PPAD-hardness of Nash equilibria and computational social-choice barriers (Stratum VII)"
+      - "Formal grammar parsing complexity, cryptographic reductions, and learning hardness (Strata III, VIII, IX)"
 
   trait.causal-structural-graph:
     title: "Structural Causal Model & Interventional Calculus"
@@ -202,6 +242,16 @@ traits:
     origin_module: "math.mathematical-statistics-and-causality"
     signature: "Directed structural equations X_i = f_i(Pa_i, U_i) separating observational conditioning P(Y|X) from intervention P(Y|do(X))."
     cross_stratum_roles:
-      - "Counterfactual identification and do-calculus (Stratum II)"
-      - "Structural econometrics, instrumental variables, and policy evaluation (Stratum VI)"
-      - "Causal representation learning and out-of-distribution generalization (Stratum VII)"
+      - "Clinical epidemiology, Mendelian randomization, and neural perturbation inference (Stratum V)"
+      - "Structural econometrics, policy counterfactuals, and legal causation ('but-for' / NESS counterfactuals) (Strata VII, VIII)"
+      - "Mechanistic interpretability activation patching and causal representation learning (Stratum IX)"
+
+  trait.measurement-scale-invariance:
+    title: "Representational Measurement & Scale-Group Invariance"
+    origin_stratum: "08-human-systems-law-and-epistemology"
+    origin_module: "hum.measurement-theory-and-scientific-epistemology"
+    signature: "Homomorphism phi : (A, >=, o) -> (R, >=, +) unique up to admissible scale-transformation group G (ordinal, interval, ratio, dimensional)."
+    cross_stratum_roles:
+      - "Dimensional analysis and Buckingham Pi scale invariance in physics and fluid/thermal engineering (Strata IV, VI)"
+      - "Psychophysical Fechner/Stevens scales in cognitive perception (Stratum V)"
+      - "Ordinal vs. cardinal vNM utility, interpersonal welfare comparability in ethics/social choice, and AI benchmark validity (Strata VII, VIII, IX)"

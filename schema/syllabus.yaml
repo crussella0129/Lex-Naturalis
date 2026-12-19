@@ -1,6 +1,6 @@
-version: "1.0.0"
+version: "1.1.0"
 description: >
-  Canonical seven-stratum syllabus and global Concept Dependency DAG for Lex-Naturalis.
+  Canonical nine-stratum syllabus and global Concept Dependency DAG for Lex-Naturalis.
   Every module listed here spans T0 (First Principles) through T4 (PhD & Research Frontier).
 
 strata:
@@ -8,9 +8,9 @@ strata:
     slug: "01-logic-and-foundations"
     title: "Logic & Formal Foundations"
     description: >
-      Establishes the primitive syntactic, proof-theoretic, model-theoretic, set-theoretic,
-      type-theoretic, and categorical bedrock upon which all mathematical and empirical
-      descriptions of reality rest.
+      Establishes the primitive syntactic, proof-theoretic, model-theoretic, modal,
+      set-theoretic, type-theoretic, and categorical bedrock upon which all mathematical,
+      empirical, normative, and computational descriptions of reality rest.
     parts:
       - slug: "01-metalogic-and-propositional-systems"
         title: "Part 01 — Metalogic, Syntax & Propositional Systems"
@@ -21,7 +21,7 @@ strata:
             epistemic_types: ["Formal::Definition", "Formal::Theorem", "Frontier::OpenProblem"]
             traits: ["trait.inductive-algebra", "trait.initial-semantics"]
             requires: []
-            scope: "Metalanguage vs. object language, alphabets, freely generated inductive trees, unique readability (Polish & infix), structural induction/recursion, and initial algebra semantics up to Higher-Order Abstract Syntax (HOAS) and nominal binding."
+            scope: "Metalanguage vs. object language, alphabets, freely generated inductive trees, unique readability (Polish & infix), structural induction/recursion, and initial algebra semantics up to Higher-Order Abstract Syntax (HOAS) and QIITs."
           - id: "logic.deductive-systems"
             title: "Deductive Calculi: Hilbert, Natural Deduction, and Sequent Systems"
             verification: "prose + lean4"
@@ -36,6 +36,13 @@ strata:
             traits: ["trait.initial-semantics", "trait.boolean-heyting-lattice"]
             requires: ["logic.deductive-systems"]
             scope: "Boolean and Heyting valuations, Lindenbaum-Tarski quotient algebras, soundness and strong completeness, compactness, Kripke intuitionistic semantics, and proof-size / resolution lower bounds."
+          - id: "logic.modal-temporal-and-epistemic-logics"
+            title: "Modal, Temporal, Epistemic, and Deontic Logics over Kripke Frames"
+            verification: "prose + lean4"
+            epistemic_types: ["Formal::Axiom", "Formal::Definition", "Formal::Theorem"]
+            traits: ["trait.kripke-modal-frame", "trait.boolean-heyting-lattice", "trait.deductive-consequence"]
+            requires: ["logic.propositional-semantics-and-completeness"]
+            scope: "Normal modal systems (K, T, S4, S5), Kripke relational & neighborhood semantics, bisimulation, Sahlqvist correspondence, Linear/Computation Tree Temporal Logics (LTL, CTL*), multi-agent epistemic/common-knowledge logic, and standard/dyadic deontic logic."
 
       - slug: "02-first-order-proof-and-model-theory"
         title: "Part 02 — First-Order Logic, Proof Theory & Model Theory"
@@ -64,10 +71,10 @@ strata:
           - id: "logic.incompleteness-and-arithmetization"
             title: "Arithmetization of Syntax, Gödel Incompleteness, and Provability Logic"
             verification: "prose + lean4"
-            epistemic_types: ["Formal::Axiom", "Formal::Theorem", "Frontier::OpenProblem"]
-            traits: ["trait.inductive-algebra", "trait.computational-reduction"]
-            requires: ["logic.first-order-quantification-and-models"]
-            scope: "Peano and Robinson arithmetic, Gödel numbering, diagonal lemma, First and Second Incompleteness Theorems, Tarski undefinability of truth, Löb's theorem, and modal provability logic GL."
+            epistemic_types: ["Formal::Axiom", "Formal::Theorem", "Meta::EpistemicPrinciple", "Frontier::OpenProblem"]
+            traits: ["trait.inductive-algebra", "trait.computational-reduction", "trait.kripke-modal-frame"]
+            requires: ["logic.first-order-quantification-and-models", "logic.modal-temporal-and-epistemic-logics"]
+            scope: "Peano and Robinson arithmetic, Gödel numbering, diagonal lemma, First and Second Incompleteness Theorems, Tarski undefinability of truth, Löb's theorem, and Solovay completeness of provability logic GL."
 
       - slug: "03-sets-types-and-categories"
         title: "Part 03 — Set Theory, Dependent Type Theory & Categorical Foundations"
@@ -98,13 +105,20 @@ strata:
     slug: "02-mathematics-and-geometry"
     title: "Pure Mathematics & Geometry"
     description: >
-      Constructs the core structural interfaces of algebra, geometry, topology, analysis,
-      dynamical systems, and probability that serve as the universal typeclasses of science,
-      computation, engineering, economics, and intelligence.
+      Constructs the core structural interfaces of combinatorics, algebra, geometry,
+      topology, analysis, dynamical systems, and probability that serve as the universal
+      typeclasses of natural science, life, engineering, economics, human systems, and AI.
     parts:
-      - slug: "01-algebra-and-number-theory"
-        title: "Part 01 — Algebra, Representations & Number Theory"
+      - slug: "01-discrete-algebra-and-number-theory"
+        title: "Part 01 — Combinatorics, Algebra, Representations & Number Theory"
         modules:
+          - id: "math.combinatorics-and-graph-theory"
+            title: "Enumerative/Extremal Combinatorics, Graph Theory, and Matroids"
+            verification: "prose + lean4"
+            epistemic_types: ["Formal::Definition", "Formal::Theorem", "Frontier::OpenProblem"]
+            traits: ["trait.combinatorial-matroid-graph", "trait.inductive-algebra"]
+            requires: ["logic.axiomatic-set-theory-and-forcing"]
+            scope: "Generating functions, posets & Möbius inversion, pigeonhole & Ramsey theory, Turán/Szemerédi extremal graph regularity, planar/topological graphs, matroid duality, and probabilistic method foundations."
           - id: "math.linear-and-multilinear-algebra"
             title: "Linear, Bilinear, and Multilinear Tensor Algebra"
             verification: "prose + lean4"
@@ -260,9 +274,9 @@ strata:
           - id: "math.mathematical-statistics-and-causality"
             title: "Mathematical Statistics, Asymptotic Decision Theory, and Causal Inference"
             verification: "prose + compute"
-            epistemic_types: ["Formal::Theorem", "Normative::Decision", "Frontier::OpenProblem"]
+            epistemic_types: ["Formal::Theorem", "Normative::Decision", "Meta::EpistemicPrinciple", "Frontier::OpenProblem"]
             traits: ["trait.measure-integration", "trait.causal-structural-graph"]
-            requires: ["math.measure-theoretic-probability"]
+            requires: ["math.measure-theoretic-probability", "math.combinatorics-and-graph-theory"]
             scope: "Sufficiency, exponential families, Cramér-Rao/Le Cam minimax lower bounds, MLE/Bayesian asymptotics (Bernstein-von Mises), high-dimensional inference, potential outcomes, and Pearl structural causal models / do-calculus."
           - id: "math.information-geometry"
             title: "Information Geometry: Statistical Manifolds, Fisher Metric, and Dual Connections"
@@ -276,9 +290,9 @@ strata:
     slug: "03-computation-and-information"
     title: "Computation & Information"
     description: >
-      Formalizes what can be computed, communicated, verified, and optimized under
-      bounded physical and abstract resources—bridging pure logical syntax with algorithms,
-      complexity barriers, entropy, and cryptographic security.
+      Formalizes what can be computed, communicated, verified, stored, and optimized under
+      bounded physical and abstract resources—bridging logical syntax with algorithms,
+      complexity barriers, computer systems, entropy, and cryptography.
     parts:
       - slug: "01-computability-and-complexity"
         title: "Part 01 — Computability & Computational Complexity"
@@ -312,16 +326,16 @@ strata:
             requires: ["comp.complexity-classes-and-reductions", "math.functional-analysis-and-operators"]
             scope: "Qubits, unitary circuits, quantum channels, Deutsch-Jozsa, Shor factoring, Grover optimality, Hamiltonian simulation, quantum error correction, stabilizer codes, BQP, QMA, and MIP* = RE overview."
 
-      - slug: "02-algorithms-optimization-and-languages"
-        title: "Part 02 — Algorithms, Optimization & Programming Languages"
+      - slug: "02-algorithms-optimization-languages-and-systems"
+        title: "Part 02 — Algorithms, Optimization, Programming Languages & Systems"
         modules:
-          - id: "comp.discrete-algorithms-and-combinatorics"
-            title: "Combinatorics, Graph Theory, and Discrete Algorithm Design"
+          - id: "comp.discrete-algorithms-and-network-optimization"
+            title: "Discrete Algorithm Design, Network Flows, and Approximation"
             verification: "prose + compute"
             epistemic_types: ["Formal::Theorem", "Computational::Algorithm", "Computational::Complexity"]
-            traits: ["trait.inductive-algebra", "trait.computational-reduction"]
-            requires: ["comp.complexity-classes-and-reductions", "math.linear-and-multilinear-algebra"]
-            scope: "Enumerative/extremal combinatorics, matroids, dynamic programming, network flows/min-cut duality, matchings, spectral graph algorithms, and parameterized/approximation algorithms."
+            traits: ["trait.combinatorial-matroid-graph", "trait.computational-reduction"]
+            requires: ["comp.complexity-classes-and-reductions", "math.combinatorics-and-graph-theory", "math.linear-and-multilinear-algebra"]
+            scope: "Divide-and-conquer, dynamic programming, greedy matroid optimization, max-flow/min-cut duality, matchings, spectral graph algorithms, and parameterized/LP-rounding approximation."
           - id: "comp.convex-and-continuous-optimization"
             title: "Convex Analysis, Duality, and Continuous Optimization Algorithms"
             verification: "prose + compute"
@@ -333,16 +347,23 @@ strata:
             title: "Randomized, Streaming, and Consensus/Distributed Algorithms"
             verification: "prose + compute"
             epistemic_types: ["Formal::Theorem", "Computational::Algorithm", "Engineering::Tradeoff"]
-            traits: ["trait.martingale-filtration", "trait.markov-kernel"]
-            requires: ["comp.discrete-algorithms-and-combinatorics", "math.measure-theoretic-probability"]
-            scope: "Hashing, sketching, streaming lower bounds, Markov chain Monte Carlo mixing, FLP impossibility, Paxos/Raft/Byzantine consensus, logical clocks, and distributed graph bounds."
+            traits: ["trait.martingale-filtration", "trait.markov-kernel", "trait.kripke-modal-frame"]
+            requires: ["comp.discrete-algorithms-and-network-optimization", "math.measure-theoretic-probability", "logic.modal-temporal-and-epistemic-logics"]
+            scope: "Hashing, sketching, streaming lower bounds, Markov chain Monte Carlo mixing, epistemic common-knowledge impossibility (coordinated attack), FLP impossibility, Paxos/Raft/Byzantine consensus, and CAP tradeoffs."
           - id: "comp.programming-languages-and-verification"
             title: "Programming Language Semantics, Type Systems, and Formal Verification"
             verification: "prose + lean4"
             epistemic_types: ["Formal::Definition", "Formal::Theorem", "Computational::Algorithm"]
-            traits: ["trait.initial-semantics", "trait.deductive-consequence", "trait.galois-adjunction"]
-            requires: ["logic.dependent-type-theory-and-hott", "logic.category-theory-foundations", "comp.computability-and-turing"]
+            traits: ["trait.initial-semantics", "trait.deductive-consequence", "trait.galois-adjunction", "trait.kripke-modal-frame"]
+            requires: ["logic.dependent-type-theory-and-hott", "logic.category-theory-foundations", "logic.modal-temporal-and-epistemic-logics", "comp.computability-and-turing"]
             scope: "Small/big-step operational semantics, Scott domain denotational semantics, progress & preservation, linear/effect/refinement types, Hoare & separation logic, abstract interpretation, and LTL/CTL model checking."
+          - id: "comp.computer-architecture-compilers-and-databases"
+            title: "Computer Architecture, Compilers, Operating Kernels, and Relational Systems"
+            verification: "prose + compute"
+            epistemic_types: ["Engineering::SystemSpec", "Engineering::Tradeoff", "Computational::Algorithm"]
+            traits: ["trait.initial-semantics", "trait.boolean-heyting-lattice"]
+            requires: ["comp.programming-languages-and-verification", "comp.randomized-and-distributed-algorithms"]
+            scope: "Digital boolean synthesis, ISA/pipelining/memory-hierarchy Roofline bounds, SIMD/GPU parallelism, SSA compiler optimization, virtual-memory/concurrency kernels, Codd relational algebra, and serializable ACID transaction recovery."
 
       - slug: "03-information-coding-and-cryptography"
         title: "Part 03 — Information Theory, Coding & Cryptography"
@@ -355,16 +376,16 @@ strata:
             requires: ["math.measure-theoretic-probability", "comp.convex-and-continuous-optimization"]
             scope: "Entropy, KL divergence, mutual information, Fano and data-processing inequalities, Asymptotic Equipartition Property, noisy-channel coding theorem, Gaussian water-filling, and network information theory."
           - id: "comp.coding-theory-and-rate-distortion"
-            title: "Error-Correcting Codes, Rate-Distortion, and Modern Capacity-Achieving Codes"
+            title: "Error-Correcting Codes, Rate-Distortion, and Capacity-Achieving Codes"
             verification: "prose + compute"
             epistemic_types: ["Formal::Theorem", "Computational::Algorithm", "Engineering::Tradeoff"]
-            traits: ["trait.information-divergence", "trait.legendre-fenchel-duality"]
-            requires: ["comp.shannon-information-theory", "math.rings-modules-and-galois-theory"]
-            scope: "Hamming/Singleton/Gilbert-Varshamov bounds, Reed-Solomon algebraic codes, LDPC belief propagation, Arikan polar codes, and lossy rate-distortion variational bounds."
+            traits: ["trait.information-divergence", "trait.legendre-fenchel-duality", "trait.combinatorial-matroid-graph"]
+            requires: ["comp.shannon-information-theory", "math.rings-modules-and-galois-theory", "math.combinatorics-and-graph-theory"]
+            scope: "Hamming/Singleton/Gilbert-Varshamov bounds, Reed-Solomon algebraic codes, factor-graph LDPC belief propagation, Arikan polar codes, and lossy rate-distortion variational bounds."
           - id: "comp.kolmogorov-and-algorithmic-information"
             title: "Kolmogorov Complexity, Algorithmic Randomness, and Minimum Description Length"
             verification: "prose"
-            epistemic_types: ["Formal::Definition", "Formal::Theorem", "Frontier::OpenProblem"]
+            epistemic_types: ["Formal::Definition", "Formal::Theorem", "Meta::EpistemicPrinciple", "Frontier::OpenProblem"]
             traits: ["trait.information-divergence", "trait.computational-reduction"]
             requires: ["comp.computability-and-turing", "comp.shannon-information-theory"]
             scope: "Invariance theorem, uncomputability of K(x), Martin-Löf randomness, Solomonoff universal induction, Levin search, and MDL statistical inference."
@@ -377,141 +398,204 @@ strata:
             scope: "One-way functions, pseudorandomness, semantic security, signatures, LWE/post-quantum lattice cryptography, fully homomorphic encryption, MPC, and interactive/SNARK zero-knowledge proof systems."
 
   - number: "IV"
-    slug: "04-natural-sciences"
-    title: "Physical & Natural Sciences"
+    slug: "04-physical-and-earth-sciences"
+    title: "Physical, Chemical & Earth Sciences"
     description: >
-      Models the empirical universe—from classical action principles, continuum fields,
-      relativity, quantum theory, and statistical mechanics to chemistry, evolutionary
-      biology, neuroscience, and planetary dynamics—with explicit symmetries and breakdown regimes.
+      Models the inanimate empirical universe—from classical action principles, continuum
+      mechanics, relativity, quantum fields, condensed matter, and statistical mechanics
+      to chemical bonding, reaction kinetics, and planetary climate dynamics—with explicit
+      symmetries, regimes of validity, and breakdown boundaries.
     parts:
       - slug: "01-classical-continuum-and-electrodynamics"
         title: "Part 01 — Classical, Continuum & Electrodynamic Physics"
         modules:
-          - id: "sci.analytical-mechanics-lagrangian-hamiltonian"
+          - id: "phys.analytical-mechanics-lagrangian-hamiltonian"
             title: "Analytical Mechanics: Action Principles, Noether Symmetries, and Hamiltonian Flows"
             verification: "prose + compute"
             epistemic_types: ["Empirical::Law", "Formal::Theorem"]
             traits: ["trait.variational-principle", "trait.symplectic-flow", "trait.legendre-fenchel-duality", "trait.group-symmetry"]
             requires: ["math.symplectic-and-contact-geometry", "math.odes-ergodic-theory-and-chaos", "comp.convex-and-continuous-optimization"]
             scope: "Galilean invariance, d'Alembert and Hamilton stationary action, Euler-Lagrange equations, Noether's theorem, Legendre transform to phase space, Hamilton-Jacobi equation, canonical transformations, and KAM integrability breakdown."
-          - id: "sci.continuum-mechanics-and-elasticity"
+          - id: "phys.continuum-mechanics-and-elasticity"
             title: "Continuum Mechanics, Tensor Elasticity, and Material Constitutive Laws"
             verification: "prose + compute"
             epistemic_types: ["Empirical::Law", "Empirical::Model"]
             traits: ["trait.variational-principle", "trait.riemannian-manifold", "trait.group-symmetry"]
-            requires: ["sci.analytical-mechanics-lagrangian-hamiltonian", "math.pde-and-calculus-of-variations"]
+            requires: ["phys.analytical-mechanics-lagrangian-hamiltonian", "math.pde-and-calculus-of-variations"]
             scope: "Lagrangian vs. Eulerian kinematics, deformation gradient, Cauchy/Piola-Kirchhoff stress tensors, frame indifference, hyperelastic stored-energy functionals, plasticity, fracture, and breakdown at atomic lattice scales."
-          - id: "sci.fluid-dynamics-and-turbulence"
+          - id: "phys.fluid-dynamics-and-turbulence"
             title: "Fluid Dynamics: Euler, Navier-Stokes, Compressible Flows, and Turbulence"
             verification: "prose + compute"
             epistemic_types: ["Empirical::Law", "Empirical::Model", "Frontier::OpenProblem"]
-            traits: ["trait.group-symmetry", "trait.variational-principle"]
-            requires: ["sci.continuum-mechanics-and-elasticity"]
-            scope: "Conservation of mass/momentum/energy, Euler & Navier-Stokes equations, vorticity/Kelvin circulation, boundary layers, shock waves, magnetohydrodynamics, Kolmogorov K41 cascade, and Navier-Stokes regularity open problem."
-          - id: "sci.classical-electrodynamics-and-gauge"
+            traits: ["trait.group-symmetry", "trait.variational-principle", "trait.measurement-scale-invariance"]
+            requires: ["phys.continuum-mechanics-and-elasticity"]
+            scope: "Conservation of mass/momentum/energy, Buckingham Pi nondimensional similarity (Reynolds, Mach, Rossby), Euler & Navier-Stokes equations, vorticity, shock waves, MHD, Kolmogorov K41 cascade, and Navier-Stokes regularity open problem."
+          - id: "phys.classical-electrodynamics-and-gauge"
             title: "Classical Electrodynamics, Differential Forms, Radiation, and Gauge Structure"
             verification: "prose"
             epistemic_types: ["Empirical::Law", "Formal::Theorem"]
             traits: ["trait.variational-principle", "trait.group-symmetry"]
-            requires: ["sci.analytical-mechanics-lagrangian-hamiltonian", "math.pde-and-calculus-of-variations"]
+            requires: ["phys.analytical-mechanics-lagrangian-hamiltonian", "math.pde-and-calculus-of-variations"]
             scope: "Maxwell equations in vector and exterior-form U(1) bundle formulation, Green's functions, multipole radiation, waveguides, covariant electromagnetic field tensor, radiation reaction, and classical self-energy breakdown."
 
       - slug: "02-relativity-gravitation-and-cosmology"
         title: "Part 02 — Relativity, Gravitation & Cosmology"
         modules:
-          - id: "sci.special-relativity-and-minkowski-spacetime"
+          - id: "phys.special-relativity-and-minkowski-spacetime"
             title: "Special Relativity, Minkowski Geometry, and Poincaré Invariance"
             verification: "prose"
             epistemic_types: ["Empirical::Law", "Formal::Theorem"]
             traits: ["trait.group-symmetry", "trait.riemannian-manifold"]
-            requires: ["sci.classical-electrodynamics-and-gauge", "math.riemannian-geometry"]
+            requires: ["phys.classical-electrodynamics-and-gauge", "math.riemannian-geometry"]
             scope: "Einstein postulates, Minkowski metric, causal cones, Lorentz and Poincaré groups, spinor representations, relativistic kinematics, and stress-energy conservation."
-          - id: "sci.general-relativity-and-gravitation"
+          - id: "phys.general-relativity-and-gravitation"
             title: "General Relativity: Einstein Field Equations, Black Holes, and Gravitational Waves"
             verification: "prose"
             epistemic_types: ["Empirical::Law", "Formal::Theorem", "Frontier::OpenProblem"]
             traits: ["trait.riemannian-manifold", "trait.variational-principle", "trait.group-symmetry"]
-            requires: ["sci.special-relativity-and-minkowski-spacetime"]
+            requires: ["phys.special-relativity-and-minkowski-spacetime"]
             scope: "Equivalence principle, Einstein-Hilbert action, ADM 3+1 Hamiltonian formulation, Schwarzschild/Kerr solutions, Penrose-Hawking singularity theorems, gravitational waves, cosmic censorship, and Planck-scale breakdown."
-          - id: "sci.cosmology-and-astrophysical-dynamics"
-            title: "Relativistic Cosmology, Early-Universe Physics, and Structure Formation"
+          - id: "phys.cosmology-and-astrophysical-dynamics"
+            title: "Relativistic Cosmology, Early-Universe Physics, and Astrophysical Structure"
             verification: "prose + compute"
             epistemic_types: ["Empirical::Model", "Frontier::OpenProblem"]
             traits: ["trait.riemannian-manifold"]
-            requires: ["sci.general-relativity-and-gravitation", "sci.thermodynamics-and-equilibrium-stat-mech"]
-            scope: "FLRW metrics, Friedmann dynamics, thermal history, nucleosynthesis, CMB perturbations, inflation, Lambda-CDM parameters, dark matter/energy phenomenology, and Hubble tension."
+            requires: ["phys.general-relativity-and-gravitation", "phys.thermodynamics-and-equilibrium-stat-mech"]
+            scope: "FLRW metrics, Friedmann dynamics, thermal history, nucleosynthesis, stellar structure, CMB perturbations, inflation, Lambda-CDM parameters, dark matter/energy phenomenology, and Hubble tension."
 
-      - slug: "03-quantum-and-statistical-physics"
-        title: "Part 03 — Quantum Mechanics, Statistical Physics & Quantum Fields"
+      - slug: "03-quantum-statistical-and-condensed-matter"
+        title: "Part 03 — Quantum Theory, Statistical Mechanics, Condensed Matter & QFT"
         modules:
-          - id: "sci.quantum-mechanics-hilbert-and-path-integrals"
+          - id: "phys.quantum-mechanics-hilbert-and-path-integrals"
             title: "Quantum Mechanics: Hilbert-Space Operators, Path Integrals, and Entanglement"
             verification: "prose"
             epistemic_types: ["Empirical::Law", "Formal::Theorem", "Frontier::OpenProblem"]
             traits: ["trait.linear-operator-spectrum", "trait.group-symmetry", "trait.symplectic-flow"]
-            requires: ["sci.analytical-mechanics-lagrangian-hamiltonian", "math.functional-analysis-and-operators", "comp.quantum-computation-and-complexity"]
+            requires: ["phys.analytical-mechanics-lagrangian-hamiltonian", "math.functional-analysis-and-operators", "comp.quantum-computation-and-complexity"]
             scope: "Dirac-von Neumann axioms, self-adjoint observables, Stone's theorem, canonical commutation, WKB/semiclassical limit, Feynman path integral, angular momentum/spin, Bell inequalities, Lindblad open dynamics, and measurement problem."
-          - id: "sci.thermodynamics-and-equilibrium-stat-mech"
+          - id: "phys.thermodynamics-and-equilibrium-stat-mech"
             title: "Thermodynamics, Legendre Potentials, and Equilibrium Statistical Mechanics"
             verification: "prose + compute"
             epistemic_types: ["Empirical::Law", "Empirical::Model", "Formal::Theorem"]
             traits: ["trait.legendre-fenchel-duality", "trait.information-divergence", "trait.measure-integration"]
-            requires: ["sci.quantum-mechanics-hilbert-and-path-integrals", "comp.shannon-information-theory"]
+            requires: ["phys.quantum-mechanics-hilbert-and-path-integrals", "comp.shannon-information-theory"]
             scope: "Carathéodory axiomatic thermodynamics, Legendre transformations (U, F, H, G), Maxwell relations, microcanonical/canonical/grand-canonical ensembles, Jaynes MaxEnt, quantum Bose/Fermi gases, Ising models, and Landau phase transitions."
-          - id: "sci.non-equilibrium-stat-mech-and-renormalization"
+          - id: "phys.non-equilibrium-stat-mech-and-renormalization"
             title: "Non-Equilibrium Statistical Mechanics, Kinetic Theory, and Renormalization Group"
             verification: "prose + compute"
             epistemic_types: ["Empirical::Model", "Formal::Theorem", "Frontier::OpenProblem"]
             traits: ["trait.markov-kernel", "trait.information-divergence", "trait.feedback-lyapunov-stability"]
-            requires: ["sci.thermodynamics-and-equilibrium-stat-mech", "math.stochastic-processes-and-ito"]
+            requires: ["phys.thermodynamics-and-equilibrium-stat-mech", "math.stochastic-processes-and-ito"]
             scope: "Boltzmann transport and H-theorem, Langevin/Fokker-Planck equations, fluctuation-dissipation, Jarzynski & Crooks fluctuation theorems, Kadanoff/Wilson renormalization group, critical exponents, and conformal invariance."
-          - id: "sci.quantum-field-theory-and-standard-model"
+          - id: "phys.condensed-matter-and-many-body-physics"
+            title: "Condensed Matter Physics: Crystal Symmetry, Electronic Bands, Superconductivity, and Topological Phases"
+            verification: "prose + compute"
+            epistemic_types: ["Empirical::Model", "Formal::Theorem", "Frontier::OpenProblem"]
+            traits: ["trait.group-symmetry", "trait.linear-operator-spectrum", "trait.metric-topological-space"]
+            requires: ["phys.non-equilibrium-stat-mech-and-renormalization", "math.algebraic-topology-homotopy-homology"]
+            scope: "Crystallographic space groups, Bloch's theorem, Fermi liquids, phonons, BCS/Ginzburg-Landau superconductivity, Berry phase, Chern insulators, quantum Hall effects, and strongly correlated Mott/spin-liquid frontiers."
+          - id: "phys.quantum-field-theory-and-standard-model"
             title: "Quantum Field Theory, Non-Abelian Gauge Theories, and Standard Model Structure"
             verification: "prose"
             epistemic_types: ["Empirical::Law", "Empirical::Model", "Frontier::OpenProblem"]
             traits: ["trait.group-symmetry", "trait.variational-principle", "trait.linear-operator-spectrum"]
-            requires: ["sci.special-relativity-and-minkowski-spacetime", "sci.non-equilibrium-stat-mech-and-renormalization"]
+            requires: ["phys.special-relativity-and-minkowski-spacetime", "phys.non-equilibrium-stat-mech-and-renormalization"]
             scope: "Wightman/Osterwalder-Schrader axioms vs. effective field theory, canonical & functional quantization, Feynman perturbation, renormalization & beta functions, Yang-Mills SU(3)xSU(2)xU(1), Higgs mechanism, anomalies, and Yang-Mills mass gap open problem."
 
-      - slug: "04-chemical-biological-and-earth-systems"
-        title: "Part 04 — Chemistry, Biophysics, Evolution, Neuroscience & Earth Systems"
+      - slug: "04-chemistry-and-planetary-sciences"
+        title: "Part 04 — Physical/Quantum Chemistry & Planetary Earth Systems"
         modules:
-          - id: "sci.quantum-chemistry-and-reaction-kinetics"
-            title: "Electronic Structure, Molecular Thermodynamics, and Chemical Reaction Networks"
+          - id: "phys.quantum-chemistry-and-reaction-kinetics"
+            title: "Electronic Structure, Chemical Bonding, and Stoichiometric Reaction Networks"
             verification: "prose + compute"
             epistemic_types: ["Empirical::Model", "Computational::Algorithm"]
-            traits: ["trait.variational-principle", "trait.markov-kernel"]
-            requires: ["sci.thermodynamics-and-equilibrium-stat-mech"]
-            scope: "Born-Oppenheimer approximation, Hartree-Fock, Hohenberg-Kohn DFT, transition-state theory, Chemical Master Equation, mass-action deficiency theory (Feinberg), and oscillatory/autocatalytic networks."
-          - id: "sci.biophysics-and-molecular-systems"
-            title: "Molecular Biophysics, Cellular Energetics, and Systems Biology"
-            verification: "prose + compute"
-            epistemic_types: ["Empirical::Model", "Engineering::Tradeoff"]
-            traits: ["trait.information-divergence", "trait.markov-kernel", "trait.feedback-lyapunov-stability"]
-            requires: ["sci.non-equilibrium-stat-mech-and-renormalization", "sci.quantum-chemistry-and-reaction-kinetics"]
-            scope: "Low-Reynolds cellular physics, polymer mechanics, conformational energy landscapes, molecular motors, kinetic proofreading thermodynamic-error bounds, gene regulatory dynamics, and morphogenesis."
-          - id: "sci.evolutionary-dynamics-and-population-genetics"
-            title: "Population Genetics, Stochastic Coalescence, and Mathematical Evolution"
-            verification: "prose + compute"
-            epistemic_types: ["Empirical::Model", "Formal::Theorem"]
-            traits: ["trait.markov-kernel", "trait.fixed-point-equilibrium", "trait.information-divergence"]
-            requires: ["math.stochastic-processes-and-ito", "sci.biophysics-and-molecular-systems"]
-            scope: "Wright-Fisher and Moran processes, Kimura diffusion approximation, Kingman coalescent, Price equation, Fisher Fundamental Theorem, quasispecies error thresholds, and adaptive landscapes."
-          - id: "sci.computational-neuroscience-and-earth-climate"
-            title: "Biophysical Neural Dynamics and Planetary/Climate Dynamical Systems"
+            traits: ["trait.variational-principle", "trait.reaction-diffusion-stoichiometry", "trait.markov-kernel"]
+            requires: ["phys.thermodynamics-and-equilibrium-stat-mech", "math.combinatorics-and-graph-theory"]
+            scope: "Born-Oppenheimer approximation, Hartree-Fock, Hohenberg-Kohn DFT, molecular orbital symmetry, transition-state theory, Chemical Master Equation, and Feinberg mass-action deficiency theory."
+          - id: "phys.earth-climate-and-planetary-dynamics"
+            title: "Geophysical Fluid Dynamics, Radiative Climate Balance, and Planetary Systems"
             verification: "prose + compute"
             epistemic_types: ["Empirical::Model", "Frontier::OpenProblem"]
-            traits: ["trait.feedback-lyapunov-stability", "trait.information-divergence"]
-            requires: ["sci.fluid-dynamics-and-turbulence", "sci.biophysics-and-molecular-systems", "math.odes-ergodic-theory-and-chaos"]
-            scope: "Hodgkin-Huxley membrane excitability, neural population mean-field dynamics, efficient sensory coding; geophysical rotating Navier-Stokes, radiative-convective balance, climate bifurcation tipping points, and predictability horizons."
+            traits: ["trait.feedback-lyapunov-stability", "trait.reaction-diffusion-stoichiometry"]
+            requires: ["phys.fluid-dynamics-and-turbulence", "phys.thermodynamics-and-equilibrium-stat-mech", "phys.quantum-chemistry-and-reaction-kinetics"]
+            scope: "Rotating stratified Navier-Stokes (quasi-geostrophic & Rossby waves), mantle convection, radiative-convective transfer, carbon/geochemical cycles, paleoclimate bifurcation tipping points, and Lorenz predictability horizons."
 
   - number: "V"
-    slug: "05-engineering-and-control"
-    title: "Engineering & Control Systems"
+    slug: "05-life-and-cognitive-sciences"
+    title: "Life, Ecological & Cognitive Sciences"
     description: >
-      Synthesizes mathematical dynamics, information bounds, and physical conservation laws
-      into stable, robust, optimal, and physically realizable feedback, communication,
-      energy, structural, robotic, and cyber-physical architectures.
+      Captures the ontological emergence of living, evolving, homeostatic, and sentient
+      systems—spanning molecular genetics, metabolism, Darwinian evolution, physiology,
+      medicine, ecology, neuroscience, and human cognitive psychology.
+    parts:
+      - slug: "01-molecular-cellular-and-evolutionary-biology"
+        title: "Part 01 — Molecular, Cellular & Evolutionary Biology"
+        modules:
+          - id: "bio.molecular-genetics-and-cellular-biophysics"
+            title: "Molecular Information Flow, Cellular Biophysics, and Gene Regulatory Networks"
+            verification: "prose + compute"
+            epistemic_types: ["Empirical::FunctionalMechanism", "Engineering::Tradeoff"]
+            traits: ["trait.information-divergence", "trait.markov-kernel", "trait.feedback-lyapunov-stability"]
+            requires: ["phys.non-equilibrium-stat-mech-and-renormalization", "phys.quantum-chemistry-and-reaction-kinetics"]
+            scope: "Polymer & membrane mechanics, low-Reynolds cellular physics, molecular motors, Hopfield-Ninio kinetic proofreading thermodynamic-error bounds, genetic code structure, and stochastic gene regulatory motifs."
+          - id: "bio.metabolism-biochemistry-and-morphogenesis"
+            title: "Metabolic Stoichiometry, Flux-Balance Duality, and Developmental Morphogenesis"
+            verification: "prose + compute"
+            epistemic_types: ["Empirical::FunctionalMechanism", "Computational::Algorithm", "Frontier::OpenProblem"]
+            traits: ["trait.reaction-diffusion-stoichiometry", "trait.legendre-fenchel-duality"]
+            requires: ["bio.molecular-genetics-and-cellular-biophysics", "comp.convex-and-continuous-optimization"]
+            scope: "Enzyme catalysis, constraint-based Flux Balance Analysis (LP shadow prices), autocatalytic origin-of-life sets, Turing reaction-diffusion instabilities, positional information gradients, and mechanochemical tissue morphogenesis."
+          - id: "bio.evolutionary-dynamics-and-population-genetics"
+            title: "Population Genetics, Coalescent Theory, Price Selection, and Phylogenetics"
+            verification: "prose + compute"
+            epistemic_types: ["Empirical::Model", "Empirical::FunctionalMechanism", "Formal::Theorem"]
+            traits: ["trait.evolutionary-replicator", "trait.markov-kernel", "trait.information-divergence"]
+            requires: ["bio.molecular-genetics-and-cellular-biophysics", "math.stochastic-processes-and-ito"]
+            scope: "Wright-Fisher and Moran processes, Kimura neutral diffusion, Kingman coalescent, Price covariance equation, Fisher Fundamental Theorem, quasispecies error thresholds, multilevel kin selection, and statistical phylogenetics."
+
+      - slug: "02-organismal-medicine-and-ecological-systems"
+        title: "Part 02 — Physiology, Quantitative Medicine & Ecological Systems"
+        modules:
+          - id: "bio.physiology-homeostasis-and-quantitative-medicine"
+            title: "Organismal Homeostasis, Immunology, Somatic Oncology, and Causal Medicine"
+            verification: "prose + compute"
+            epistemic_types: ["Empirical::FunctionalMechanism", "Empirical::Model"]
+            traits: ["trait.feedback-lyapunov-stability", "trait.evolutionary-replicator", "trait.causal-structural-graph"]
+            requires: ["bio.metabolism-biochemistry-and-morphogenesis", "bio.evolutionary-dynamics-and-population-genetics", "math.mathematical-statistics-and-causality"]
+            scope: "West-Brown-Enquist allometric scaling, cardiovascular/endocrine feedback regulation, adaptive immune repertoire dynamics, somatic evolutionary oncology, PK/PD compartmental dynamics, and clinical causal trial design."
+          - id: "bio.ecology-biosphere-and-epidemiology"
+            title: "Community Ecology, Trophic Networks, Biosphere Cycles, and Mathematical Epidemiology"
+            verification: "prose + compute"
+            epistemic_types: ["Empirical::Model", "Frontier::OpenProblem"]
+            traits: ["trait.combinatorial-matroid-graph", "trait.reaction-diffusion-stoichiometry", "trait.fixed-point-equilibrium"]
+            requires: ["bio.evolutionary-dynamics-and-population-genetics", "phys.earth-climate-and-planetary-dynamics"]
+            scope: "Lotka-Volterra & consumer-resource dynamics, May's random-matrix complexity-stability threshold, island biogeography, SIR/SEIR & network percolation thresholds (R0), phylodynamics, and evolutionary virulence tradeoffs."
+
+      - slug: "03-neuroscience-and-cognitive-psychology"
+        title: "Part 03 — Neuroscience, Perception & Cognitive Psychology"
+        modules:
+          - id: "bio.biophysical-and-systems-neuroscience"
+            title: "Biophysical Excitability, Synaptic Plasticity, and Neural Population Dynamics"
+            verification: "prose + compute"
+            epistemic_types: ["Empirical::FunctionalMechanism", "Empirical::Model", "Frontier::OpenProblem"]
+            traits: ["trait.reaction-diffusion-stoichiometry", "trait.feedback-lyapunov-stability", "trait.information-divergence"]
+            requires: ["bio.molecular-genetics-and-cellular-biophysics", "math.odes-ergodic-theory-and-chaos"]
+            scope: "Hodgkin-Huxley & FitzHugh-Nagumo excitable membranes, dendritic cable PDEs, spike-train Shannon coding, Hebbian/STDP plasticity, Hopfield/ring attractors, balanced E-I mean-field cortex, and motor/navigation circuits."
+          - id: "bio.cognitive-psychology-perception-and-psychophysics"
+            title: "Psychophysics, Bayesian Perception, Memory Systems, and Bounded Human Cognition"
+            verification: "prose + compute"
+            epistemic_types: ["Empirical::FunctionalMechanism", "Normative::Decision"]
+            traits: ["trait.martingale-filtration", "trait.information-divergence", "trait.measurement-scale-invariance"]
+            requires: ["bio.biophysical-and-systems-neuroscience", "math.mathematical-statistics-and-causality"]
+            scope: "Weber-Fechner & Stevens psychophysical laws, Signal Detection Theory, sequential drift-diffusion decision times, ideal-observer Bayesian perception, working/episodic memory capacity, and resource-rational cognitive heuristics."
+
+  - number: "VI"
+    slug: "06-engineering-and-control"
+    title: "Engineering & Cyber-Physical Systems"
+    description: >
+      Synthesizes mathematical dynamics, information bounds, and physical/chemical/biological
+      principles into stable, robust, optimal, and physically realizable feedback,
+      communication, semiconductor, thermo-fluid, process, robotic, and safety-critical architectures.
     parts:
       - slug: "01-signals-dynamics-and-control"
         title: "Part 01 — Signals, Stability & Optimal/Robust Control"
@@ -535,7 +619,7 @@ strata:
             verification: "prose + compute"
             epistemic_types: ["Formal::Theorem", "Engineering::SystemSpec", "Computational::Algorithm"]
             traits: ["trait.variational-principle", "trait.symplectic-flow", "trait.legendre-fenchel-duality"]
-            requires: ["eng.state-space-and-lyapunov-stability", "sci.analytical-mechanics-lagrangian-hamiltonian", "comp.convex-and-continuous-optimization"]
+            requires: ["eng.state-space-and-lyapunov-stability", "phys.analytical-mechanics-lagrangian-hamiltonian", "comp.convex-and-continuous-optimization"]
             scope: "Dynamic programming principle, HJB PDE and viscosity solutions, Riccati LQR synthesis, Pontryagin symplectic costate equations, bang-bang/singular arcs, and receding-horizon Model Predictive Control (MPC)."
           - id: "eng.robust-adaptive-and-stochastic-control"
             title: "Robust H-Infinity Control, Stochastic LQG, and Adaptive System Synthesis"
@@ -563,23 +647,23 @@ strata:
             requires: ["comp.coding-theory-and-rate-distortion", "eng.signals-systems-and-spectral-design"]
             scope: "Modulation, MIMO fading channels, queuing Markov networks (Jackson, Little, Kingman), max-weight backpressure routing, and Kelly primal-dual congestion control."
 
-      - slug: "03-physical-robotic-and-cyber-physical-systems"
-        title: "Part 03 — Physical Engineering, Robotics & Cyber-Physical Verification"
+      - slug: "03-physical-process-robotic-and-cyber-physical-systems"
+        title: "Part 03 — Physical, Process, Robotic & Cyber-Physical Engineering"
         modules:
           - id: "eng.electrical-and-semiconductor-systems"
             title: "Circuit Network Topology, Electromagnetics, and Semiconductor Device Physics"
             verification: "prose"
             epistemic_types: ["Empirical::Model", "Engineering::SystemSpec", "Engineering::Tradeoff"]
-            traits: ["trait.variational-principle", "trait.feedback-lyapunov-stability"]
-            requires: ["sci.classical-electrodynamics-and-gauge", "sci.thermodynamics-and-equilibrium-stat-mech", "eng.signals-systems-and-spectral-design"]
-            scope: "Tellegen's graph-theoretic power theorem, port-Hamiltonian physical networks, transmission lines, solid-state band structure, drift-diffusion/quantum transport, CMOS energy-delay scaling, and Landauer thermodynamic computing bounds."
-          - id: "eng.thermo-fluid-energy-and-structural-design"
-            title: "Structural Optimization, Finite Elements, and Energy Conversion Engineering"
+            traits: ["trait.combinatorial-matroid-graph", "trait.variational-principle", "trait.feedback-lyapunov-stability"]
+            requires: ["phys.classical-electrodynamics-and-gauge", "phys.condensed-matter-and-many-body-physics", "eng.signals-systems-and-spectral-design"]
+            scope: "Tellegen's matroid/graph power theorem, port-Hamiltonian physical networks, transmission lines, p-n/MOSFET solid-state drift-diffusion & quantum transport, CMOS energy-delay scaling, and Landauer thermodynamic computing bounds."
+          - id: "eng.thermo-fluid-chemical-and-structural-design"
+            title: "Structural Finite Elements, Chemical/Bio Process Systems, and Energy Engineering"
             verification: "prose + compute"
             epistemic_types: ["Engineering::SystemSpec", "Engineering::Tradeoff", "Computational::Algorithm"]
-            traits: ["trait.variational-principle", "trait.legendre-fenchel-duality"]
-            requires: ["sci.continuum-mechanics-and-elasticity", "sci.fluid-dynamics-and-turbulence", "sci.thermodynamics-and-equilibrium-stat-mech"]
-            scope: "Galerkin Finite Element Method (Céa's lemma), structural buckling and topology optimization, exergy destruction analysis, heat/mass transfer correlations, turbomachinery, and electrochemical energy systems."
+            traits: ["trait.variational-principle", "trait.reaction-diffusion-stoichiometry", "trait.measurement-scale-invariance"]
+            requires: ["phys.continuum-mechanics-and-elasticity", "phys.fluid-dynamics-and-turbulence", "phys.quantum-chemistry-and-reaction-kinetics", "bio.metabolism-biochemistry-and-morphogenesis"]
+            scope: "Galerkin Finite Element Method (Céa's lemma), topology optimization, exergy destruction analysis, heat/mass transfer correlations, CSTR/PFR chemical & bioreactor stability, and electrochemical energy storage."
           - id: "eng.robotics-kinematics-dynamics-and-planning"
             title: "Robotics: SE(3) Lie Kinematics, Multi-Body Contact Dynamics, and Motion Planning"
             verification: "prose + compute"
@@ -591,17 +675,17 @@ strata:
             title: "Hybrid Cyber-Physical Systems, Formal Safety Synthesis, and Fault Tolerance"
             verification: "prose + lean4"
             epistemic_types: ["Formal::Theorem", "Engineering::SystemSpec"]
-            traits: ["trait.deductive-consequence", "trait.feedback-lyapunov-stability"]
+            traits: ["trait.deductive-consequence", "trait.kripke-modal-frame", "trait.feedback-lyapunov-stability"]
             requires: ["comp.programming-languages-and-verification", "comp.randomized-and-distributed-algorithms", "eng.robust-adaptive-and-stochastic-control"]
-            scope: "Hybrid automata, differential dynamic logic, reachability & barrier-certificate synthesis, temporal-logic reactive synthesis, real-time scheduling, and Byzantine/physical fault resilience."
+            scope: "Hybrid automata, Platzer differential dynamic logic, reachability & barrier-certificate synthesis, temporal-logic reactive synthesis, real-time scheduling, and Byzantine/physical fault resilience."
 
-  - number: "VI"
-    slug: "06-economics-and-game-theory"
-    title: "Decision, Game Theory, Economics & Human Systems"
+  - number: "VII"
+    slug: "07-economics-and-game-theory"
+    title: "Decision, Game Theory & Economics"
     description: >
-      Formalizes rational and bounded agency, strategic interaction, incentive-compatible
-      institutions, markets, macroeconomic dynamics, financial pricing, social networks,
-      and formal human language—with explicit agent and institutional type signatures.
+      Formalizes rational and bounded individual choice, strategic interaction,
+      incentive-compatible mechanisms, competitive and imperfect markets, macroeconomic
+      dynamics, causal econometrics, and financial pricing—with explicit agent type signatures.
     parts:
       - slug: "01-decision-and-game-theory"
         title: "Part 01 — Decision Theory & Game Theory"
@@ -610,9 +694,9 @@ strata:
             title: "Preference Orders, Expected Utility, Subjective Probability, and Bounded Choice"
             verification: "prose + lean4"
             epistemic_types: ["Normative::Decision", "Formal::Theorem"]
-            traits: ["trait.boolean-heyting-lattice", "trait.legendre-fenchel-duality"]
-            requires: ["math.measure-theoretic-probability", "comp.convex-and-continuous-optimization"]
-            scope: "Debreu ordinal representation, von Neumann-Morgenstern expected utility, Savage subjective probability, Anscombe-Aumann, Allais/Ellsberg ambiguity (maxmin expected utility), prospect theory, and rational inattention."
+            traits: ["trait.boolean-heyting-lattice", "trait.legendre-fenchel-duality", "trait.measurement-scale-invariance"]
+            requires: ["math.measure-theoretic-probability", "comp.convex-and-continuous-optimization", "bio.cognitive-psychology-perception-and-psychophysics"]
+            scope: "Debreu ordinal representation, von Neumann-Morgenstern cardinal interval invariance, Savage subjective probability, Allais/Ellsberg ambiguity (maxmin EU), prospect theory psychophysical weighting, and Sims rational inattention."
           - id: "econ.non-cooperative-and-dynamic-games"
             title: "Strategic & Extensive-Form Games, Nash Equilibrium, and Sequential Refinements"
             verification: "prose + lean4 + compute"
@@ -624,15 +708,15 @@ strata:
             title: "Incomplete Information, Repeated Games, Folk Theorems, and Epistemic Foundations"
             verification: "prose"
             epistemic_types: ["Normative::Equilibrium", "Formal::Theorem", "Frontier::OpenProblem"]
-            traits: ["trait.initial-semantics", "trait.martingale-filtration", "trait.fixed-point-equilibrium"]
-            requires: ["econ.non-cooperative-and-dynamic-games", "logic.propositional-semantics-and-completeness"]
+            traits: ["trait.kripke-modal-frame", "trait.martingale-filtration", "trait.fixed-point-equilibrium"]
+            requires: ["econ.non-cooperative-and-dynamic-games", "logic.modal-temporal-and-epistemic-logics"]
             scope: "Harsanyi universal type spaces, Bayesian Nash equilibrium, infinitely repeated games, Abreu-Pearce-Stacchetti dynamic programming, Folk theorems under imperfect monitoring, Aumann common knowledge ('no agreeing to disagree'), and epistemic conditions for Nash."
           - id: "econ.cooperative-evolutionary-and-mean-field-games"
             title: "Cooperative Coalitions, Evolutionary Game Dynamics, and Mean-Field Games"
             verification: "prose + compute"
             epistemic_types: ["Normative::Equilibrium", "Formal::Theorem", "Empirical::Model"]
-            traits: ["trait.fixed-point-equilibrium", "trait.feedback-lyapunov-stability", "trait.variational-principle"]
-            requires: ["econ.non-cooperative-and-dynamic-games", "sci.evolutionary-dynamics-and-population-genetics", "eng.optimal-control-pontryagin-and-hjb"]
+            traits: ["trait.evolutionary-replicator", "trait.fixed-point-equilibrium", "trait.feedback-lyapunov-stability", "trait.variational-principle"]
+            requires: ["econ.non-cooperative-and-dynamic-games", "bio.evolutionary-dynamics-and-population-genetics", "eng.optimal-control-pontryagin-and-hjb"]
             scope: "Core, Shapley value axiomatization, Nash bargaining, replicator and adaptive learning dynamics, ESS, potential/supermodular games, and Lasry-Lions coupled HJB/Fokker-Planck Mean-Field Games."
 
       - slug: "02-social-choice-and-mechanism-design"
@@ -642,16 +726,16 @@ strata:
             title: "Social Choice Theory: Arrow, Gibbard-Satterthwaite, and Judgment Aggregation"
             verification: "prose + lean4"
             epistemic_types: ["Normative::Mechanism", "Formal::Theorem"]
-            traits: ["trait.boolean-heyting-lattice", "trait.deductive-consequence"]
+            traits: ["trait.boolean-heyting-lattice", "trait.deductive-consequence", "trait.measurement-scale-invariance"]
             requires: ["econ.axiomatic-utility-and-decision-theory", "logic.first-order-quantification-and-models"]
-            scope: "Preference aggregation, Condorcet paradoxes, Arrow's Impossibility Theorem (ultrafilter & pivotal proofs), Gibbard-Satterthwaite manipulation theorem, Sen's liberal paradox, single-peaked median-voter escapes, and computational social choice."
+            scope: "Preference aggregation, Condorcet paradoxes, Arrow's Impossibility Theorem (ultrafilter & pivotal proofs), Sen interpersonal comparability escapes, Gibbard-Satterthwaite manipulation theorem, median-voter single-peakedness, and judgment aggregation."
           - id: "econ.mechanism-design-auctions-and-contracts"
             title: "Mechanism Design, Auctions, Matching, and Principal-Agent Contract Theory"
             verification: "prose + lean4 + compute"
             epistemic_types: ["Normative::Mechanism", "Formal::Theorem", "Computational::Algorithm"]
             traits: ["trait.legendre-fenchel-duality", "trait.fixed-point-equilibrium"]
             requires: ["econ.bayesian-repeated-and-epistemic-games", "econ.social-choice-and-impossibility-theorems"]
-            scope: "Revelation principle, VCG truthfulness & Green-Laffont uniqueness, Myerson optimal auctions, Myerson-Satterthwaite bilateral-trade impossibility, Gale-Shapley stable matching, moral hazard, adverse selection, and dynamic contracts."
+            scope: "Revelation principle, VCG truthfulness & Green-Laffont uniqueness, Myerson optimal auctions, Myerson-Satterthwaite bilateral-trade impossibility, Gale-Shapley matroid/lattice stable matching, moral hazard, adverse selection, and dynamic contracts."
           - id: "econ.information-design-and-persuasion"
             title: "Bayesian Persuasion, Information Design, and Strategic Communication"
             verification: "prose"
@@ -667,16 +751,16 @@ strata:
             title: "Consumer/Producer Convex Duality, Arrow-Debreu General Equilibrium, and Welfare"
             verification: "prose + compute"
             epistemic_types: ["Normative::Equilibrium", "Formal::Theorem"]
-            traits: ["trait.legendre-fenchel-duality", "trait.fixed-point-equilibrium"]
+            traits: ["trait.legendre-fenchel-duality", "trait.fixed-point-equilibrium", "trait.metric-topological-space"]
             requires: ["econ.axiomatic-utility-and-decision-theory", "econ.non-cooperative-and-dynamic-games"]
             scope: "Slutsky/Roy/Shephard convex duality, Arrow-Debreu-McKenzie Walrasian existence, First and Second Welfare Theorems, Sonnenschein-Mantel-Debreu excess-demand arbitrariness, incomplete markets, externalities, and public goods."
           - id: "econ.industrial-organization-and-market-design"
-            title: "Industrial Organization, Imperfect Competition, Platforms, and Market Microstructure"
+            title: "Industrial Organization, Imperfect Competition, Platforms, and Market Engineering"
             verification: "prose"
             epistemic_types: ["Normative::Equilibrium", "Empirical::Model"]
             traits: ["trait.fixed-point-equilibrium"]
             requires: ["econ.microeconomic-duality-and-general-equilibrium", "econ.mechanism-design-auctions-and-contracts"]
-            scope: "Cournot/Bertrand/Stackelberg oligopoly, dynamic entry (Ericson-Pakes), price discrimination, two-sided platforms & network effects, antitrust welfare metrics, and kidney/spectrum market engineering."
+            scope: "Cournot/Bertrand/Stackelberg oligopoly, dynamic entry (Ericson-Pakes), price discrimination, two-sided platforms & network effects, antitrust welfare metrics, and kidney/spectrum/clearinghouse market design."
           - id: "econ.macroeconomic-dynamics-and-heterogeneous-agents"
             title: "Macroeconomic Growth, Recursive Dynamic Equilibria, and Heterogeneous-Agent (HANK) Systems"
             verification: "prose + compute"
@@ -687,7 +771,7 @@ strata:
           - id: "econ.structural-econometrics-and-causal-policy"
             title: "Econometrics: Identification, GMM, Semiparametrics, and Structural Policy Counterfactuals"
             verification: "prose + compute"
-            epistemic_types: ["Formal::Theorem", "Empirical::Model", "Computational::Algorithm"]
+            epistemic_types: ["Formal::Theorem", "Empirical::Model", "Meta::EpistemicPrinciple", "Computational::Algorithm"]
             traits: ["trait.causal-structural-graph", "trait.measure-integration"]
             requires: ["math.mathematical-statistics-and-causality", "econ.microeconomic-duality-and-general-equilibrium"]
             scope: "Partial/point identification, instrumental variables, local average treatment effects, DiD/synthetic controls, Hansen GMM, BLP demand estimation, dynamic discrete-choice identification (Rust/Magnac-Thesmar), and double/debiased machine learning."
@@ -699,31 +783,82 @@ strata:
             requires: ["math.stochastic-processes-and-ito", "econ.microeconomic-duality-and-general-equilibrium"]
             scope: "Stochastic discount factors, First & Second Fundamental Theorems of Asset Pricing (Delbaen-Schachermayer), Black-Scholes-Merton PDE/martingale duality, term-structure models, Merton portfolio control, Kyle/Glosten-Milgrom microstructure, and systemic tail risk."
 
-      - slug: "04-human-networks-institutions-and-language"
-        title: "Part 04 — Complex Human Networks, Institutions, Language & Epistemology"
+  - number: "VIII"
+    slug: "08-human-systems-law-and-epistemology"
+    title: "Human Systems, Language, Law & Epistemology"
+    description: >
+      Formalizes the symbolic, social, institutional, jurisprudential, ethical, and
+      epistemological structures of human civilization—completing the 'Lex Naturalis' arc
+      from natural and strategic law to language, deontic normativity, and scientific knowledge.
+    parts:
+      - slug: "01-language-semantics-and-communication"
+        title: "Part 01 — Formal Linguistics, Semantics & Pragmatics"
         modules:
-          - id: "econ.complex-networks-and-institutional-dynamics"
-            title: "Social & Economic Networks, Contagion, Collective Action, and Institutional Evolution"
+          - id: "hum.formal-syntax-and-computational-grammars"
+            title: "Formal Grammars, Categorial Syntax, Morphology, and Learnability"
+            verification: "prose + lean4"
+            epistemic_types: ["Formal::Definition", "Empirical::Model", "Computational::Complexity"]
+            traits: ["trait.inductive-algebra", "trait.deductive-consequence", "trait.computational-reduction"]
+            requires: ["logic.dependent-type-theory-and-hott", "comp.computability-and-turing"]
+            scope: "Chomsky hierarchy vs. human cross-serial dependencies, Tree-Adjoining & Mildly Context-Sensitive Grammars (TAG/CCG), Lambek substructural categorial grammar, finite-state phonology/morphology transducers, and Gold/PAC grammatical learnability."
+          - id: "hum.compositional-semantics-and-game-pragmatics"
+            title: "Montague Intensional Semantics, Generalized Quantifiers, and Game-Theoretic Pragmatics"
             verification: "prose + compute"
-            epistemic_types: ["Empirical::Model", "Normative::Equilibrium", "Frontier::OpenProblem"]
-            traits: ["trait.linear-operator-spectrum", "trait.markov-kernel", "trait.fixed-point-equilibrium"]
-            requires: ["comp.discrete-algorithms-and-combinatorics", "econ.cooperative-evolutionary-and-mean-field-games"]
-            scope: "Random graph ensembles, spectral centrality, network games, DeGroot vs. Bayesian social learning, cascades/percolation, Ostrom/Acemoglu-Robinson institutional equilibria, and cultural evolution."
-          - id: "econ.formal-linguistics-and-epistemology"
-            title: "Formal Syntax, Montague Compositional Semantics, Pragmatics, and Formal Epistemology"
-            verification: "prose"
-            epistemic_types: ["Formal::Definition", "Empirical::Model", "Normative::Decision"]
-            traits: ["trait.inductive-algebra", "trait.initial-semantics", "trait.information-divergence"]
-            requires: ["logic.dependent-type-theory-and-hott", "comp.computability-and-turing", "econ.information-design-and-persuasion"]
-            scope: "Categorial and minimalist grammars, Mildly Context-Sensitive formalisms, lambda-typed Montague compositional semantics, Rational Speech Act (RSA) game-theoretic pragmatics, Bayesian epistemology, and formal philosophy of scientific falsification/simplicity."
+            epistemic_types: ["Formal::Definition", "Empirical::Model", "Normative::Equilibrium"]
+            traits: ["trait.initial-semantics", "trait.kripke-modal-frame", "trait.information-divergence"]
+            requires: ["hum.formal-syntax-and-computational-grammars", "logic.modal-temporal-and-epistemic-logics", "econ.information-design-and-persuasion"]
+            scope: "Typed lambda Montague compositionality, Barwise-Cooper generalized quantifiers, intensional possible-world semantics, dynamic discourse representation, Gricean implicature, Rational Speech Act (RSA) recursive Bayesian pragmatics, and efficiency-complexity universals."
 
-  - number: "VII"
-    slug: "07-artificial-intelligence"
-    title: "Artificial Intelligence & Cognitive Systems"
+      - slug: "02-social-dynamics-institutions-and-history"
+        title: "Part 02 — Social Networks, Demography, Institutions & Macro-History"
+        modules:
+          - id: "hum.social-networks-demography-and-urban-scaling"
+            title: "Social Networks, Contagion, Mathematical Demography, and Urban Scaling Laws"
+            verification: "prose + compute"
+            epistemic_types: ["Empirical::Model", "Formal::Theorem"]
+            traits: ["trait.combinatorial-matroid-graph", "trait.linear-operator-spectrum", "trait.reaction-diffusion-stoichiometry", "trait.evolutionary-replicator"]
+            requires: ["comp.discrete-algorithms-and-network-optimization", "bio.ecology-biosphere-and-epidemiology", "econ.cooperative-evolutionary-and-mean-field-games"]
+            scope: "Random/scale-free/block graph ensembles, spectral centrality, DeGroot vs. Bayesian social learning, threshold cascades, Euler-Lotka renewal demography, cultural transmission dynamics, and Bettencourt-West superlinear/sublinear urban scaling."
+          - id: "hum.collective-action-institutions-and-political-economy"
+            title: "Collective Action, Political Economy, Institutional Evolution, and Conflict"
+            verification: "prose + compute"
+            epistemic_types: ["Normative::Equilibrium", "Normative::Mechanism", "Empirical::Model", "Frontier::OpenProblem"]
+            traits: ["trait.fixed-point-equilibrium", "trait.evolutionary-replicator"]
+            requires: ["econ.mechanism-design-auctions-and-contracts", "hum.social-networks-demography-and-urban-scaling"]
+            scope: "Olson/Ostrom commons governance, spatial voting & McKelvey chaos theorem, legislative coalition bargaining, Fearon war/bargaining breakdown (asymmetric information & commitment failure), Acemoglu-Robinson institutional persistence, and quantitative cliodynamic models."
+
+      - slug: "03-law-ethics-and-scientific-epistemology"
+        title: "Part 03 — Formal Jurisprudence, Normative Ethics & Scientific Epistemology"
+        modules:
+          - id: "hum.formal-jurisprudence-and-constitutional-systems"
+            title: "Formal Jurisprudence: Hohfeldian Rights, Defeasible Legal Logic, and Constitutional Design"
+            verification: "prose + lean4"
+            epistemic_types: ["Normative::Deontic", "Formal::Definition", "Formal::Theorem"]
+            traits: ["trait.kripke-modal-frame", "trait.deductive-consequence", "trait.causal-structural-graph"]
+            requires: ["logic.modal-temporal-and-epistemic-logics", "econ.social-choice-and-impossibility-theorems", "math.mathematical-statistics-and-causality"]
+            scope: "Hohfeldian jural square (claim-right/duty, liberty/no-right, power/liability, immunity/disability), dyadic deontic & Chisholm paradox resolution, non-monotonic defeasible precedent logic, structural-causal 'but-for'/NESS legal causation, probabilistic evidentiary standards, and self-amending constitutional invariants."
+          - id: "hum.axiomatic-ethics-welfare-and-population-axiology"
+            title: "Axiomatic Normative Ethics, Welfare Aggregation, and Population Impossibility Theorems"
+            verification: "prose + lean4"
+            epistemic_types: ["Normative::Deontic", "Normative::Decision", "Formal::Theorem", "Frontier::OpenProblem"]
+            traits: ["trait.measurement-scale-invariance", "trait.boolean-heyting-lattice"]
+            requires: ["econ.social-choice-and-impossibility-theorems", "hum.formal-jurisprudence-and-constitutional-systems"]
+            scope: "Harsanyi social aggregation & veil-of-ignorance theorems, Rawlsian leximin vs. prioritarianism under cardinal/ordinal scale invariance, Sen capability sets, Ramsey intergenerational discounting, Parfit's Repugnant Conclusion, and Arrhenius's variable-population impossibility theorems."
+          - id: "hum.measurement-theory-and-scientific-epistemology"
+            title: "Representational Measurement Theory, Falsifiability, and Formal Philosophy of Science"
+            verification: "prose"
+            epistemic_types: ["Meta::EpistemicPrinciple", "Formal::Theorem", "Frontier::OpenProblem"]
+            traits: ["trait.measurement-scale-invariance", "trait.information-divergence", "trait.causal-structural-graph"]
+            requires: ["math.groups-and-representations", "math.mathematical-statistics-and-causality", "comp.kolmogorov-and-algorithmic-information", "econ.axiomatic-utility-and-decision-theory"]
+            scope: "Hölder & Krantz-Luce-Suppes-Tversky representational measurement theorems, scale-type automorphism groups & meaningfulness invariance, dimensional analysis foundations, Bayesian confirmation vs. Popperian severity, Duhem-Quine underdetermination, Solomonoff/MDL Occam bounds, and meta-science."
+
+  - number: "IX"
+    slug: "09-artificial-intelligence"
+    title: "Artificial Intelligence & Synthetic Cognition"
     description: >
       Unifies statistical generalization, high-dimensional optimization, probabilistic and
-      generative dynamics, geometric representations, sequential agency, automated deductive
-      reasoning, and multi-agent alignment.
+      generative dynamics, geometric and linguistic foundation models, sequential agency,
+      automated deductive reasoning, mechanistic interpretability, and deontic/game-theoretic alignment.
     parts:
       - slug: "01-learning-theory-and-probabilistic-inference"
         title: "Part 01 — Statistical Learning, Deep Optimization & Generative Inference"
@@ -747,26 +882,26 @@ strata:
             verification: "prose + compute"
             epistemic_types: ["Formal::Theorem", "Computational::Algorithm"]
             traits: ["trait.variational-principle", "trait.legendre-fenchel-duality", "trait.information-divergence", "trait.symplectic-flow"]
-            requires: ["math.information-geometry", "sci.thermodynamics-and-equilibrium-stat-mech", "comp.randomized-and-distributed-algorithms"]
+            requires: ["math.information-geometry", "phys.thermodynamics-and-equilibrium-stat-mech", "comp.randomized-and-distributed-algorithms"]
             scope: "Directed/undirected factorizations, belief propagation & Bethe/Kikuchi free energy, exponential-family conjugate duality, amortized variational inference (VAE/ELBO), Langevin and symplectic Hamiltonian Monte Carlo."
           - id: "ai.diffusion-flow-matching-and-generative-dynamics"
             title: "Score-Based Diffusion SDEs, Optimal Transport, and Continuous Flow Matching"
             verification: "prose + compute"
             epistemic_types: ["Formal::Theorem", "Computational::Algorithm", "Frontier::OpenProblem"]
             traits: ["trait.markov-kernel", "trait.variational-principle", "trait.information-divergence"]
-            requires: ["ai.probabilistic-graphical-models-and-variational-inference", "sci.non-equilibrium-stat-mech-and-renormalization"]
+            requires: ["ai.probabilistic-graphical-models-and-variational-inference", "phys.non-equilibrium-stat-mech-and-renormalization"]
             scope: "Anderson time-reversal of SDEs, score matching, probability-flow ODEs, Wasserstein Optimal Transport (Monge-Kantorovich duality & Benamou-Brenier), Schrödinger bridges, and flow matching."
 
       - slug: "02-architectures-reasoning-and-agency"
-        title: "Part 02 — Architectures, Sequential Decision Making & Automated Reasoning"
+        title: "Part 02 — Foundation Architectures, Sequential Agency & Automated Reasoning"
         modules:
           - id: "ai.geometric-equivariant-and-sequence-architectures"
-            title: "Geometric Deep Learning, Attention Transformers, and State-Space Sequence Models"
+            title: "Geometric Deep Learning, Language/Multimodal Transformers, and State-Space Models"
             verification: "prose + compute"
             epistemic_types: ["Formal::Theorem", "Computational::Algorithm", "Empirical::Model"]
-            traits: ["trait.group-symmetry", "trait.linear-operator-spectrum"]
-            requires: ["ai.deep-learning-optimization-and-feature-dynamics", "math.groups-and-representations", "eng.state-space-and-lyapunov-stability"]
-            scope: "Group/gauge equivariant convolutions, message-passing & Weisfeiler-Leman graph expressivity, attention mechanisms as interacting-particle systems, circuit-complexity expressivity of Transformers, structured State-Space Models, and in-context meta-learning."
+            traits: ["trait.group-symmetry", "trait.linear-operator-spectrum", "trait.inductive-algebra"]
+            requires: ["ai.deep-learning-optimization-and-feature-dynamics", "math.groups-and-representations", "eng.state-space-and-lyapunov-stability", "hum.compositional-semantics-and-game-pragmatics"]
+            scope: "Group/gauge equivariant convolutions, message-passing & Weisfeiler-Leman graph expressivity, attention mechanisms as interacting-particle systems, circuit-complexity & formal-language expressivity of Transformers, structured State-Space Models, and in-context meta-learning."
           - id: "ai.reinforcement-learning-and-sequential-control"
             title: "Reinforcement Learning: MDPs, POMDPs, Exploration Regret, and Policy Optimization"
             verification: "prose + compute"
@@ -775,12 +910,12 @@ strata:
             requires: ["ai.statistical-learning-and-generalization-theory", "eng.robust-adaptive-and-stochastic-control", "econ.axiomatic-utility-and-decision-theory"]
             scope: "Bellman contraction operators, TD/Q-learning stochastic approximation, natural policy gradient/mirror descent, optimism/Thompson regret bounds, offline RL pessimism, POMDP belief states, and learned world-model planning."
           - id: "ai.multi-agent-learning-and-strategic-ai"
-            title: "Multi-Agent Learning, Regret Minimization, Correlated Equilibria, and Strategic Search"
+            title: "Multi-Agent Learning, Regret Minimization, Population Dynamics, and Strategic Search"
             verification: "prose + compute"
             epistemic_types: ["Formal::Theorem", "Computational::Algorithm", "Normative::Equilibrium"]
-            traits: ["trait.fixed-point-equilibrium", "trait.information-divergence"]
+            traits: ["trait.fixed-point-equilibrium", "trait.information-divergence", "trait.evolutionary-replicator"]
             requires: ["ai.reinforcement-learning-and-sequential-control", "econ.cooperative-evolutionary-and-mean-field-games", "econ.mechanism-design-auctions-and-contracts"]
-            scope: "External/swap no-regret learning (Hannan/Blackwell) converging to coarse/correlated equilibria, counterfactual regret minimization (CFR), Markov games, non-stationarity pathologies, and cooperative/competitive multi-agent architectures."
+            scope: "External/swap no-regret learning (Hannan/Blackwell) converging to coarse/correlated equilibria, counterfactual regret minimization (CFR), Markov games, population-based evolutionary training, and cooperative/competitive multi-agent architectures."
           - id: "ai.automated-reasoning-sat-smt-and-neural-proving"
             title: "Automated Reasoning: CDCL SAT, SMT Theories, and Neuro-Symbolic Theorem Proving"
             verification: "prose + lean4 + compute"
@@ -790,26 +925,26 @@ strata:
             scope: "DPLL/CDCL clause learning, Nelson-Oppen SMT combination, superposition/saturation first-order provers, dependent-type kernel verification (Lean 4), autoformalization, and neural tree-search proof synthesis."
 
       - slug: "03-cognition-interpretability-and-alignment"
-        title: "Part 03 — Active Inference, Mechanistic Interpretability & Alignment"
+        title: "Part 03 — Active Inference, Mechanistic Interpretability & Formal Alignment"
         modules:
           - id: "ai.information-theoretic-cognition-and-active-inference"
-            title: "Bayesian Brain, Predictive Coding, Bounded Rationality, and Free-Energy Agency"
+            title: "Computational Cognition, Predictive Coding, Bounded Rationality, and Free-Energy Agency"
             verification: "prose"
-            epistemic_types: ["Empirical::Model", "Normative::Decision", "Frontier::OpenProblem"]
+            epistemic_types: ["Empirical::FunctionalMechanism", "Normative::Decision", "Frontier::OpenProblem"]
             traits: ["trait.variational-principle", "trait.information-divergence", "trait.markov-kernel"]
-            requires: ["ai.probabilistic-graphical-models-and-variational-inference", "sci.computational-neuroscience-and-earth-climate", "econ.information-design-and-persuasion"]
+            requires: ["ai.probabilistic-graphical-models-and-variational-inference", "bio.cognitive-psychology-perception-and-psychophysics", "econ.information-design-and-persuasion"]
             scope: "Information bottleneck, predictive coding dynamics, thermodynamic/informational bounded rationality, variational free-energy & active inference formulations, and critiques/falsifiability limits."
           - id: "ai.mechanistic-interpretability-and-representation-geometry"
             title: "Mechanistic Interpretability, Superposition, Causal Scrubbing, and Singular Learning"
             verification: "prose + compute"
-            epistemic_types: ["Empirical::Model", "Formal::Theorem", "Frontier::OpenProblem"]
-            traits: ["trait.causal-structural-graph", "trait.riemannian-manifold"]
-            requires: ["ai.geometric-equivariant-and-sequence-architectures", "math.algebraic-geometry-schemes-and-sheaves", "math.mathematical-statistics-and-causality"]
-            scope: "Compressed-sensing superposition geometry, sparse dictionary/SAE decompositions, causal abstraction & activation patching, algorithmic circuit reverse-engineering, and Watanabe Singular Learning Theory (RLCT phase transitions)."
+            epistemic_types: ["Empirical::Model", "Formal::Theorem", "Meta::EpistemicPrinciple", "Frontier::OpenProblem"]
+            traits: ["trait.causal-structural-graph", "trait.riemannian-manifold", "trait.measurement-scale-invariance"]
+            requires: ["ai.geometric-equivariant-and-sequence-architectures", "math.algebraic-geometry-schemes-and-sheaves", "hum.measurement-theory-and-scientific-epistemology"]
+            scope: "Compressed-sensing superposition geometry, sparse dictionary/SAE decompositions, causal abstraction & activation patching, algorithmic circuit reverse-engineering, benchmark measurement validity, and Watanabe Singular Learning Theory (RLCT phase transitions)."
           - id: "ai.formal-safety-alignment-and-ai-governance"
-            title: "AI Alignment, Specification Gaming, Formal Verification, and Multi-Agent Governance"
+            title: "AI Alignment, Deontic/Constitutional Safety, Corrigibility, and Multi-Agent Governance"
             verification: "prose"
-            epistemic_types: ["Normative::Mechanism", "Engineering::SystemSpec", "Frontier::OpenProblem"]
-            traits: ["trait.deductive-consequence", "trait.feedback-lyapunov-stability", "trait.fixed-point-equilibrium"]
-            requires: ["ai.multi-agent-learning-and-strategic-ai", "ai.automated-reasoning-sat-smt-and-neural-proving", "eng.cyber-physical-and-fault-tolerant-systems"]
-            scope: "Goodhart's law & reward tampering, inverse RL unidentifiability, causal incentives, scalable oversight/debate games, proof-carrying safety shields, and mechanism design for multi-agent AI governance."
+            epistemic_types: ["Normative::Deontic", "Normative::Mechanism", "Engineering::SystemSpec", "Frontier::OpenProblem"]
+            traits: ["trait.deductive-consequence", "trait.kripke-modal-frame", "trait.feedback-lyapunov-stability", "trait.fixed-point-equilibrium"]
+            requires: ["ai.multi-agent-learning-and-strategic-ai", "ai.automated-reasoning-sat-smt-and-neural-proving", "eng.cyber-physical-and-fault-tolerant-systems", "hum.axiomatic-ethics-welfare-and-population-axiology"]
+            scope: "Goodhart's law & reward tampering, inverse RL unidentifiability, causal incentives, corrigibility & shutdown problem, deontic/constitutional guardrails & proof-carrying safety shields, scalable oversight/debate games, and institutional AI governance."

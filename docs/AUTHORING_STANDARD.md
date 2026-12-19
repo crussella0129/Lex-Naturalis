@@ -64,11 +64,14 @@ Every `authored` or `verified` module must organize its body into the following 
 ## 3. Epistemic Hygiene Rules
 
 1. **Object Language vs. Metalanguage**: Always distinguish formal object symbols (e.g., $\to, \neg, \vdash$) from meta-level English assertions ("implies", "not", "is derivable").
-2. **Deductive vs. Empirical Separation**:
+2. **Deductive vs. Empirical & Functional Separation**:
    - Never call an empirical postulate a "theorem" unless explicitly phrased conditionally: *"Under the postulates of non-relativistic quantum mechanics, any observable..."*
-   - Every `Empirical::Law` or `Empirical::Model` module **must** include an explicit callout or subsection titled **Observables, Symmetries, and Breakdown Regime**.
-3. **Normative & Strategic Transparency**:
-   - Every `Normative::*` module in Stratum VI or VII **must** declare an explicit **Agent & Institutional Signature** (utility representation, common-knowledge/belief assumptions, computational constraints, commitment mechanism).
+   - Every `Empirical::Law` or `Empirical::Model` module **must** include an explicit callout or subsection titled **Observables, Symmetries, and Regime of Validity** (including its Breakdown Boundary).
+   - Every `Empirical::FunctionalMechanism` module (in biological, medical, and cognitive systems) **must** distinguish physical/molecular causal realization from adaptive or homeostatic function—explicitly stating the non-adaptive/neutral baseline and pathology/dysregulation modes.
+3. **Normative, Deontic & Meta-Epistemic Transparency**:
+   - Every `Normative::Decision`, `Normative::Equilibrium`, or `Normative::Mechanism` module **must** declare an explicit **Agent & Institutional Signature** (utility representation, common-knowledge/belief assumptions, computational constraints, commitment mechanism).
+   - Every `Normative::Deontic` module (law, constitutional rules, ethics, AI safety constraints) **must** specify its **Normative Primitives & Priority Hierarchy** (e.g., Hohfeldian bearers/counterparties, defeasible conflict resolution, and known axiomatic impossibilities).
+   - Every `Meta::EpistemicPrinciple` module **must** specify its **Scale Invariance Group & Identifiability Boundary** (separating observable invariants from gauge/representation conventions and underdetermined parameters).
 
 ---
 
@@ -88,5 +91,7 @@ Disciplinary silos notoriously use conflicting symbols for identical mathematica
 | **Gradient & Jacobian** | $\nabla f(x) \in \mathbb{R}^d$, $Df(x) \in \mathbb{R}^{m \times d}$ | $\nabla f(x)$ is a column vector (Riesz representative of $Df(x)$ under Euclidean inner product); Jacobian $Df(x)$ has rows $(\nabla f_i(x))^\top$ so chain rule is $D(g \circ f)(x) = Dg(f(x))\,Df(x)$. |
 | **Probability & Expectation** | $\mathbb{P}(E)$, $\mathbb{E}_{X \sim P}[g(X)]$ | Capital letters ($X, Y$) for random variables/measurable maps; lowercase ($x, y$) for realizations. |
 | **Information Measures** | $H(P)$, $I(X; Y)$, $D_{\mathrm{KL}}(P \parallel Q)$ | Specify logarithm base: nats ($\ln$, default in analysis/physics/ML theory) vs. bits ($\log_2$, default in coding/complexity). Reserve $S$ for physical thermodynamic entropy ($S = k_{\mathrm{B}} H_{\ln}$). |
-| **Legendre–Fenchel Conjugate** | $f^*(y) := \sup_{x} \{\langle y, x \rangle - f(x)\}$ | Standard convex-analytic convention linking Mechanics ($H = \mathcal{L}^*$), Thermodynamics, Optimization, Microeconomics, and Large Deviations. |
+| **Legendre–Fenchel Conjugate** | $f^*(y) := \sup_{x} \{\langle y, x \rangle - f(x)\}$ | Standard convex-analytic convention linking Mechanics ($H = \mathcal{L}^*$), Thermodynamics, Optimization, Flux-Balance Metabolism, and Microeconomics. |
+| **Modal, Epistemic & Deontic Operators** | $\square \varphi, \lozenge \varphi$, $K_i \varphi, C_G \varphi$, $\mathcal{O}\varphi, \mathcal{P}\varphi$ | Always subscript or specify the frame modality: alethic/temporal ($\square, \lozenge$), agent $i$ knowledge/common knowledge ($K_i, C_G$), and deontic obligation/permission ($\mathcal{O}, \mathcal{P}$). |
+| **Causal Intervention** | $\mathbb{P}(Y \mid \mathrm{do}(X = x))$ | Strictly distinguish interventional distribution $\mathrm{do}(X=x)$ (graph surgery) from observational conditioning $\mathbb{P}(Y \mid X = x)$. |
 | **Asymptotic Bounds** | $O(\cdot), \Omega(\cdot), \Theta(\cdot), o(\cdot), \omega(\cdot)$ | Always specify the limiting regime ($n \to \infty$ vs. $h \to 0^+$) and any suppressed parameter dependencies (e.g., $O_d(n \log n)$). |
